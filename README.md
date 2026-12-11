@@ -1,4 +1,6 @@
-helm show chart oci://registry-1.docker.io/bitnamicharts/redis
+ls -lh *redis*.tgz *redis*.tar.gz 2>/dev/null
+
+tar -tzf redis-*.tgz | head -30
 
 
-helm show values oci://registry-1.docker.io/bitnamicharts/redis | grep -n -E '^(architecture:|auth:|master:|replica:|sentinel:|  enabled:|  replicaCount:|  storageClass:|  size:|  resources:)'
+helm show chart ./redis-*.tgz
