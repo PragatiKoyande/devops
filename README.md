@@ -1,4 +1,4 @@
-[root@fcprodkubjump Microservices]# cat prod-template-config-deployment.yaml
+
 # --------------------------------------------
 # Service Account (security best practice)
 # --------------------------------------------
@@ -58,69 +58,70 @@ spec:
               app: template-app
 
       containers:
-      - name: template-config-container
-        image: a2p05vksharbor.corp.ad.sbi/cbops/template-config-service:PR-13
-        imagePullPolicy: Always
+        - name: template-config-container
+          image: a2p05vksharbor.corp.ad.sbi/cbops/template-config-service:PR-13
+          imagePullPolicy: Always
 
-        env:
-        - name: SPRING_PROFILES_ACTIVE
-          value: "prod"
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              value: "prod"
 
-        envFrom:
-          - configMapRef:
-              name: config-redis
-          - configMapRef:
-              name: kafka-config
-          - secretRef:
-              name: kafka-aes-secret
-          - secretRef:
-              name: rsa-private-secret
-          - secretRef:
-              name: rsa-public-secret
-          - secretRef:
-              name: jwt-secret
-          - configMapRef:
-              name: config-oracle
-          - secretRef:
-              name: secret-oracle
+          envFrom:
+            - configMapRef:
+                name: config-redis
+            - configMapRef:
+                name: kafka-config
+            - secretRef:
+                name: kafka-aes-secret
+            - secretRef:
+                name: rsa-private-secret
+            - secretRef:
+                name: rsa-public-secret
+            - secretRef:
+                name: jwt-secret
+            - configMapRef:
+                name: config-oracle
+            - secretRef:
+                name: secret-oracle
 
-        ports:
-        - containerPort: 8090
+          ports:
+            - containerPort: 8090
 
-        resources:
-          requests:
-            cpu: "200m"
-            memory: "256Mi"
-          limits:
-            cpu: "500m"
-            memory: "512Mi"
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
 
-        startupProbe:
-          tcpSocket:
-            port: 8090
-          failureThreshold: 30
-          periodSeconds: 10
+          startupProbe:
+            tcpSocket:
+              port: 8090
+            failureThreshold: 30
+            periodSeconds: 10
 
-        livenessProbe:
-          tcpSocket:
-            port: 8090
-          initialDelaySeconds: 30
-          periodSeconds: 10
-          timeoutSeconds: 3
-          failureThreshold: 3
+          livenessProbe:
+            tcpSocket:
+              port: 8090
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
 
-        readinessProbe:
-          tcpSocket:
-            port: 8090
-          initialDelaySeconds: 15
-          periodSeconds: 5
-          timeoutSeconds: 3
-          failureThreshold: 3
+          readinessProbe:
+            tcpSocket:
+              port: 8090
+            initialDelaySeconds: 15
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 3
 
-        lifecycle:
-          preStop:
-            exec:
-              command: ["/bin/sh", "-c", "sleep 10"]
+          lifecycle:
+            preStop:
+              exec:
+                command: ["/bin/sh", "-c", "sleep 10"]
+
 ---
 # --------------------------------------------
 # Service (internal cluster communication)
@@ -191,11 +192,3 @@ spec:
   selector:
     matchLabels:
       app: template-app
-
-
-
-error: error parsing prod-template-config-deployment.yaml: error converting YAML to JSON: yaml: line 63: found a tab character that violates indentation
-[root@fcprodkubjump Microservices]# vim prod-template-config-deployment.yaml
-
-
-getting this issue please make only those required changes dont alter any other values of file
