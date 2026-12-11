@@ -1,118 +1,63 @@
-[root@fcppjump PRE-PROD-Secret-CM]# k get deployment redis-deployment -n backend -o yaml
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  annotations:
-    deployment.kubernetes.io/revision: "1"
-    kubectl.kubernetes.io/last-applied-configuration: |
-      {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"redis-deployment","namespace":"backend"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"redis-server"}},"template":{"metadata":{"labels":{"app":"redis-server"}},"spec":{"containers":[{"env":[{"name":"ALLOW_EMPTY_PASSWORD","value":"yes"}],"image":"h06vksharbor.corp.ad.sbi/cbops/redis-server:latest","imagePullPolicy":"Always","name":"redis-container","ports":[{"containerPort":6379}]}]}}}}
-  creationTimestamp: "2026-08-18T11:16:13Z"
-  generation: 1
-  name: redis-deployment
-  namespace: backend
-  resourceVersion: "120245661"
-  uid: ad92b624-3052-40ae-ac44-4d4121500dd3
-spec:
-  progressDeadlineSeconds: 600
-  replicas: 1
-  revisionHistoryLimit: 10
-  selector:
-    matchLabels:
-      app: redis-server
-  strategy:
-    rollingUpdate:
-      maxSurge: 25%
-      maxUnavailable: 25%
-    type: RollingUpdate
-  template:
-    metadata:
-      creationTimestamp: null
-      labels:
-        app: redis-server
-    spec:
-      containers:
-      - env:
-        - name: ALLOW_EMPTY_PASSWORD
-          value: "yes"
-        image: h06vksharbor.corp.ad.sbi/cbops/redis-server:latest
-        imagePullPolicy: Always
-        name: redis-container
-        ports:
-        - containerPort: 6379
-          protocol: TCP
-        resources: {}
-        terminationMessagePath: /dev/termination-log
-        terminationMessagePolicy: File
-      dnsPolicy: ClusterFirst
-      restartPolicy: Always
-      schedulerName: default-scheduler
-      securityContext: {}
-      terminationGracePeriodSeconds: 30
-status:
-  availableReplicas: 1
-  conditions:
-  - lastTransitionTime: "2026-08-18T11:16:13Z"
-    lastUpdateTime: "2026-08-18T11:16:15Z"
-    message: ReplicaSet "redis-deployment-79656696b7" has successfully progressed.
-    reason: NewReplicaSetAvailable
-    status: "True"
-    type: Progressing
-  - lastTransitionTime: "2026-11-22T16:30:59Z"
-    lastUpdateTime: "2026-11-22T16:30:59Z"
-    message: Deployment has minimum availability.
-    reason: MinimumReplicasAvailable
-    status: "True"
-    type: Available
-  observedGeneration: 1
-  readyReplicas: 1
-  replicas: 1
-  updatedReplicas: 1
-[root@fcppjump PRE-PROD-Secret-CM]# k get pvc -n backend
-NAME                 STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
-debezium-pvc         Bound    pvc-b97367d4-a913-405d-a8b9-a9ca8cb34a16   5Gi        RWO            h06-vks-sp-5   <unset>                 177d
-kafka-data-kafka-0   Bound    pvc-2195f6d4-59f0-4f8d-8a07-9f560116070c   100Gi      RWO            h06-vks-sp-5   <unset>                 177d
-[root@fcppjump PRE-PROD-Secret-CM]# k get svc redis-service -n backend -o yaml
-apiVersion: v1
-kind: Service
-metadata:
-  annotations:
-    kubectl.kubernetes.io/last-applied-configuration: |
-      {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"redis-service","namespace":"backend"},"spec":{"ports":[{"port":6379,"protocol":"TCP","targetPort":6379}],"selector":{"app":"redis-server"},"type":"ClusterIP"}}
-  creationTimestamp: "2026-06-22T07:17:56Z"
-  name: redis-service
-  namespace: backend
-  resourceVersion: "60914968"
-  uid: 3bd15453-1af8-4df6-8d27-dcf0d1b29be0
-spec:
-  clusterIP: 10.105.64.13
-  clusterIPs:
-  - 10.105.64.13
-  internalTrafficPolicy: Cluster
-  ipFamilies:
-  - IPv4
-  ipFamilyPolicy: SingleStack
-  ports:
-  - port: 6379
-    protocol: TCP
-    targetPort: 6379
-  selector:
-    app: redis-server
-  sessionAffinity: None
-  type: ClusterIP
-status:
-  loadBalancer: {}
-[root@fcppjump PRE-PROD-Secret-CM]# k exec -it redis-deployment-79656696b7-kjjkc -n backend -- redis-cli INFO keyspace
-# Keyspace
-db0:keys=66,expires=0,avg_ttl=0,subexpiry=0
-[root@fcppjump PRE-PROD-Secret-CM]# k exec -it redis-deployment-79656696b7-kjjkc -n backend -- redis-cli CONFIG GET dir
-1) "dir"
-2) "/data"
-[root@fcppjump PRE-PROD-Secret-CM]# k exec -it redis-deployment-79656696b7-kjjkc -n backend -- redis-cli CONFIG GET dbfilename
-1) "dbfilename"
-2) "dump.rdb"
-[root@fcppjump PRE-PROD-Secret-CM]# k exec -it redis-deployment-79656696b7-kjjkc -n backend -- redis-cli CONFIG GET appendonly
-1) "appendonly"
-2) "no"
-[root@fcppjump PRE-PROD-Secret-CM]# k exec -it redis-deployment-79656696b7-kjjkc -n backend -- redis-cli CONFIG GET save
-1) "save"
-2) "3600 1 300 100 60 10000"
+drwxr-xr-x 2 root root 4.0K Nov  3  2025 redisinsight
+Filesystem      Size  Used Avail Use% Mounted on
+overlay          79G  9.0G   66G  13% /
+[root@fcppjump media]# k exec -it redis-deployment-79656696b7-kjjkc -n backend -- redis-cli INFO memory
+# Memory
+used_memory:1754720
+used_memory_human:1.67M
+used_memory_rss:24317952
+used_memory_rss_human:23.19M
+used_memory_peak:1775064
+used_memory_peak_human:1.69M
+used_memory_peak_perc:98.85%
+used_memory_overhead:1312248
+used_memory_startup:1296152
+used_memory_dataset:442472
+used_memory_dataset_perc:96.49%
+allocator_allocated:3948408
+allocator_active:14155776
+allocator_resident:17563648
+allocator_muzzy:0
+total_system_memory:33698451456
+total_system_memory_human:31.38G
+used_memory_lua:32768
+used_memory_vm_eval:32768
+used_memory_lua_human:32.00K
+used_memory_scripts_eval:0
+number_of_cached_scripts:0
+number_of_functions:0
+number_of_libraries:0
+used_memory_vm_functions:33792
+used_memory_vm_total:66560
+used_memory_vm_total_human:65.00K
+used_memory_functions:192
+used_memory_scripts:192
+used_memory_scripts_human:192B
+maxmemory:0
+maxmemory_human:0B
+maxmemory_policy:noeviction
+allocator_frag_ratio:4.69
+allocator_frag_bytes:6959496
+allocator_rss_ratio:1.24
+allocator_rss_bytes:3407872
+rss_overhead_ratio:1.38
+rss_overhead_bytes:6754304
+mem_fragmentation_ratio:14.17
+mem_fragmentation_bytes:22601632
+mem_not_counted_for_evict:0
+mem_replication_backlog:0
+mem_total_replication_buffers:0
+mem_clients_slaves:0
+mem_clients_normal:11648
+mem_cluster_links:0
+mem_aof_buffer:0
+mem_allocator:jemalloc-5.3.0
+mem_overhead_db_hashtable_rehashing:0
+active_defrag_running:0
+lazyfree_pending_objects:0
+lazyfreed_objects:0
+[root@fcppjump media]# k exec -it redis-deployment-79656696b7-kjjkc -n backend -- redis-cli CONFIG GET maxmemory
+1) "maxmemory"
+2) "0"
+[root@fcppjump media]# k get networkpolicy -n backend
+No resources found in backend namespace.
