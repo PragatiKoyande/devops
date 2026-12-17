@@ -1,4 +1,5 @@
-  Warning  Failed                  29s               kubelet                  spec.containers{check}: Error: failed to create containerd container: mount callback failed on /var/lib/containerd/tmpmounts/containerd-mount2351309299: no users found
-  Warning  Failed                  16s               kubelet                  spec.containers{check}: Error: failed to create containerd container: mount callback failed on /var/lib/containerd/tmpmounts/containerd-mount591554559: no users found
-  Normal   Pulled                  2s (x4 over 29s)  kubelet                  spec.containers{check}: Container image "a2p05vksharbor.corp.ad.sbi/cbops/debezium-server:oracle-v1" already present on machine
-  Warning  Failed                  2s                kubelet                  spec.containers{check}: Error: failed to create containerd container: mount callback failed on /var/lib/containerd/tmpmounts/containerd-mount1802951760: no users found
+spec:
+  securityContext:
+    runAsUser: 1000
+    runAsGroup: 1000
+    fsGroup: 1000
