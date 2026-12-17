@@ -1,7 +1,26 @@
-[root@fcprodkubjump Kafka]# vim pvc-check.yml
-[root@fcprodkubjump Kafka]# kubectl get deployment debezium-server -n backend \
--o jsonpath='{.spec.template.spec.containers[0].securityContext}{"\n"}'
-{"runAsGroup":1000,"runAsUser":1000}
-[root@fcprodkubjump Kafka]# kubectl get deployment debezium-server -n backend \
--o jsonpath='{.spec.template.spec.securityContext}{"\n"}'
-{"fsGroup":1000}
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pvc-check
+  namespace: backend
+spec:
+  restartPolicy: Never
+  securityContext:
+    runAsUser: 1000
+    runAsGroup: 1000
+    fsGroup: 1000
+  containers:
+    - name: check
+      image: a2p05vksharbor.corp.ad.sbi/cbops/debezium-server:oracle-v1
+      command: ["/bin/sh", "-c", "id; ls -lah /data; sleep 3600"]
+      securityContext:
+        runAsNonRoot: true
+        allowPrivilegeEscalation: false
+      volumeMounts:
+        - name: data
+          mountPath: /data
+  volumes:
+    - name: data
+      persistentVolumeClaim:
+        claimName: debezium-pvc
