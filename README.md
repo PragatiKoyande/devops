@@ -1,5 +1,9 @@
-spec:
-  securityContext:
-    runAsUser: 1000
-    runAsGroup: 1000
-    fsGroup: 1000
+kubectl get deployment debezium-server -n backend \
+-o jsonpath='{.spec.template.spec.containers[0].securityContext}{"\n"}'
+
+
+
+
+
+kubectl get deployment debezium-server -n backend \
+-o jsonpath='{.spec.template.spec.securityContext}{"\n"}'
