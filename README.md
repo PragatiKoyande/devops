@@ -1,87 +1,295 @@
-loki-5cd6b94bc8-xp56m   1/1     Running   0          87s
-[root@fcprodkubjump PROD-Granafa]# k describe pod loki-5cd6b94bc8-xp56m -n logging
-Name:             loki-5cd6b94bc8-xp56m
-Namespace:        logging
-Priority:         0
-Service Account:  loki-sa
-Node:             a2p05vkscbopscls-node-pool-0-48lq6-98525-hmscw/10.247.0.60
-Start Time:       Fri, 18 Dec 2026 14:26:38 +0530
-Labels:           app=loki
-                  pod-template-hash=5cd6b94bc8
-Annotations:      <none>
-Status:           Running
-IP:               192.168.32.21
-IPs:
-  IP:           192.168.32.21
-Controlled By:  ReplicaSet/loki-5cd6b94bc8
-Containers:
-  loki:
-    Container ID:  containerd://ef94677f744b78304401a7b2e797301511c1573601c894f9d52271df65ebd8e1
-    Image:         a2p05vksharbor.corp.ad.sbi/cbops/grafana/loki:2.9.4
-    Image ID:      a2p05vksharbor.corp.ad.sbi/cbops/grafana/loki@sha256:4a825ed37cf574f9cfeda62bd50c00fa1020b0aca8202aaa42cd0c0e5bfe0f63
-    Port:          3100/TCP
-    Host Port:     0/TCP
-    Args:
-      -config.file=/etc/loki/loki.yaml
-    State:          Running
-      Started:      Fri, 18 Dec 2026 14:26:44 +0530
-    Ready:          True
-    Restart Count:  0
-    Limits:
-      cpu:     16
-      memory:  6Gi
-    Requests:
-      cpu:        10
-      memory:     3Gi
-    Liveness:     http-get http://:3100/ready delay=180s timeout=1s period=20s #success=1 #failure=5
-    Readiness:    http-get http://:3100/ready delay=60s timeout=1s period=10s #success=1 #failure=2
-    Startup:      http-get http://:3100/ready delay=0s timeout=2s period=10s #success=1 #failure=120
-    Environment:  <none>
-    Mounts:
-      /etc/loki from config (ro)
-      /tmp from tmp (rw)
-      /var/loki from storage (rw)
-Conditions:
-  Type                        Status
-  PodReadyToStartContainers   True
-  Initialized                 True
-  Ready                       True
-  ContainersReady             True
-  PodScheduled                True
-Volumes:
-  config:
-    Type:      ConfigMap (a volume populated by a ConfigMap)
-    Name:      loki-config
-    Optional:  false
-  storage:
-    Type:       PersistentVolumeClaim (a reference to a PersistentVolumeClaim in the same namespace)
-    ClaimName:  loki-pvc
-    ReadOnly:   false
-  tmp:
-    Type:                     EmptyDir (a temporary directory that shares a pod's lifetime)
-    Medium:
-    SizeLimit:                <unset>
-QoS Class:                    Burstable
-Node-Selectors:               <none>
-Tolerations:                  node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
-                              node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
-Topology Spread Constraints:  kubernetes.io/hostname:ScheduleAnyway when max skew 1 is exceeded for selector app=loki
-Events:
-  Type     Reason                  Age                From                     Message
-  ----     ------                  ----               ----                     -------
-  Normal   Scheduled               92s                default-scheduler        Successfully assigned logging/loki-5cd6b94bc8-xp56m to a2p05vkscbopscls-node-pool-0-48lq6-98525-hmscw
-  Normal   SuccessfulAttachVolume  91s                attachdetach-controller  AttachVolume.Attach succeeded for volume "pvc-c2d52118-63d1-4e3f-b48d-6562c51b7629"
-  Normal   Pulling                 88s                kubelet                  spec.containers{loki}: Pulling image "a2p05vksharbor.corp.ad.sbi/cbops/grafana/loki:2.9.4"
-  Normal   Pulled                  87s                kubelet                  spec.containers{loki}: Successfully pulled image "a2p05vksharbor.corp.ad.sbi/cbops/grafana/loki:2.9.4" in 915ms (915ms including waiting). Image size: 24585849 bytes.
-  Normal   Created                 87s                kubelet                  spec.containers{loki}: Created container: loki
-  Normal   Started                 87s                kubelet                  spec.containers{loki}: Started container loki
-  Warning  Unhealthy               68s (x2 over 78s)  kubelet                  spec.containers{loki}: Startup probe failed: HTTP probe failed with statuscode: 503
+this is my grafana configuration::
 
+# ================================
+# Persistent Volume Claim
+# ================================
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: grafana-pvc
+  namespace: prod-cbops
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: a2p05-vksapp-sp09
+  resources:
+    requests:
+      storage: 100Gi
+---
+# ================================
+# Pod Disruption Budget
+# ================================
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: grafana-pdb
+  namespace: prod-cbops
+spec:
+  minAvailable: 0
+  selector:
+    matchLabels:
+      app: grafana
+---
+# ================================
+# Deployment
+# ================================
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grafana
+  namespace: prod-cbops
+spec:
+  replicas: 1
+  revisionHistoryLimit: 10
 
---------------------------
-above is the logs in which probe are failing 
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
 
-and below is my manifest please guide me through the probe setup and send me file back
+  selector:
+    matchLabels:
+      app: grafana
+
+  template:
+    metadata:
+      labels:
+        app: grafana
+
+    spec:
+      terminationGracePeriodSeconds: 20
+
+      securityContext:
+        fsGroup: 472
+
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                labelSelector:
+                  matchExpressions:
+                    - key: app
+                      operator: In
+                      values:
+                        - grafana
+                topologyKey: kubernetes.io/hostname
+
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: grafana
+
+      containers:
+        - name: grafana
+          image: a2p05vksharbor.corp.ad.sbi/cbops/grafana/grafana:10.2.3
+
+          ports:
+            - containerPort: 3000
+
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "512Mi"
+            limits:
+              cpu: "1"
+              memory: "1Gi"
+
+          livenessProbe:
+            httpGet:
+              path: /grafana/api/health
+              port: 3000
+            initialDelaySeconds: 20
+            periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 5
+
+          readinessProbe:
+            httpGet:
+              path: /grafana/api/health
+              port: 3000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+
+          env:
+            - name: GF_SECURITY_ADMIN_USER
+              value: admin
+            - name: GF_SECURITY_ADMIN_PASSWORD
+              value: admin123
+            - name: GF_SERVER_DOMAIN
+              value: fincore.sbi
+            - name: GF_SERVER_HTTP_ADDR
+              value: "0.0.0.0"
+            - name: GF_SERVER_ROOT_URL
+              value: "https://fincore.sbi/grafana/"
+            - name: GF_SERVER_SERVE_FROM_SUB_PATH
+              value: "true"
+            - name: GF_SECURITY_CONTENT_SECURITY_POLICY
+              value: "false"
+            - name: GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES
+              value: "false"
+            - name: GF_ANALYTICS_REPORTING_ENABLED
+              value: "false"
+
+          volumeMounts:
+            - name: grafana-storage
+              mountPath: /var/lib/grafana
+
+      volumes:
+        - name: grafana-storage
+          persistentVolumeClaim:
+            claimName: grafana-pvc
+---
+# ================================
+# Service
+# ================================
+apiVersion: v1
+kind: Service
+metadata:
+  name: grafana
+  namespace: prod-cbops
+spec:
+  type: ClusterIP
+  sessionAffinity: None
+  selector:
+    app: grafana
+  ports:
+    - name: http
+      port: 3000
+      targetPort: 3000
+-------------------------------------------------------
+
+this is my loki configuration:::
+[root@fcprodkubjump PROD-Granafa]# cat prod-loki-config-prod.yaml
+# ============================================
+# ConfigMap for Loki
+# Aligned with enterprise deployment format
+# ============================================
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: loki-config
+  namespace: logging
+
+  annotations:
+    description: "Loki main configuration - non-production environment"
+    config.kubernetes.io/local-config: "true"
+
+  labels:
+    app: loki
+    component: logging
+    managed-by: kubernetes
+
+immutable: true
+
+data:
+  loki.yaml: |
+    # ============================================
+    # Authentication
+    # ============================================
+    auth_enabled: false
+
+    # ============================================
+    # Server Configuration
+    # ============================================
+    server:
+      http_listen_port: 3100
+      graceful_shutdown_timeout: 60s
+      http_server_read_timeout: 30s
+      http_server_write_timeout: 30s
+      http_server_idle_timeout: 120s
+
+    # ============================================
+    # Common Configuration
+    # ============================================
+    common:
+      instance_addr: 127.0.0.1
+      path_prefix: /var/loki
+
+      storage:
+        filesystem:
+          chunks_directory: /var/loki/chunks
+          rules_directory: /var/loki/rules
+
+      replication_factor: 1
+
+      ring:
+        kvstore:
+          store: inmemory
+
+    # ============================================
+    # Schema Configuration
+    # ============================================
+    schema_config:
+      configs:
+        - from: 2024-01-01
+          store: boltdb-shipper
+          object_store: filesystem
+          schema: v11
+          index:
+            prefix: index_
+            period: 24h
+
+    # ============================================
+    # Limits Configuration
+    # ============================================
+    limits_config:
+      retention_period: 168h
+      ingestion_rate_mb: 8
+      ingestion_burst_size_mb: 16
+      max_streams_per_user: 10000
+      max_global_streams_per_user: 0
+
+    # ============================================
+    # Chunk Store Configuration
+    # ============================================
+    chunk_store_config:
+      max_look_back_period: 168h
+
+    # ============================================
+    # Compactor Configuration
+    # ============================================
+    compactor:
+      working_directory: /var/loki/boltdb-shipper-compactor
+      shared_store: filesystem
+      retention_enabled: true
+
+    # ============================================
+    # Table Manager
+    # ============================================
+    table_manager:
+      retention_deletes_enabled: true
+      retention_period: 168h
+
+    # ============================================
+    # Ingester Configuration
+    # ============================================
+    ingester:
+      chunk_idle_period: 5m
+      chunk_retain_period: 30s
+      wal:
+        enabled: true
+        dir: /var/loki/wal
+
+    # ============================================
+    # Query Range Optimization
+    # ============================================
+    query_range:
+      align_queries_with_step: true
+      max_retries: 5
+
+    # ============================================
+    # Frontend
+    # ============================================
+    frontend:
+      log_queries_longer_than: 5s
+-----
 
 # ================================
 # Persistent Volume Claim
@@ -180,8 +388,8 @@ spec:
               path: /ready
               port: 3100
             initialDelaySeconds: 180
-            periodSeconds: 20
-            failureThreshold: 5
+            periodSeconds: 10
+            failureThreshold: 2
 
           startupProbe:
             httpGet:
@@ -238,5 +446,6 @@ spec:
     - port: 3100
       targetPort: 3100
       protocol: TCP
+---------------
 
-
+and fluentbit configuration is done by different team
