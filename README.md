@@ -1,148 +1,192 @@
-[root@fcprodkubjump PROD-Deployment]# kubectl exec -it grafana-78644d4775-b7kxx -n prod-cbops -- \
-wget -T 5 -S -O- http://192.168.32.22:3100/ready
-Connecting to 192.168.32.22:3100 (192.168.32.22:3100)
-wget: download timed out
-command terminated with exit code 1
-[root@fcprodkubjump PROD-Deployment]# k describe networkpolicy -n prod-cbops
-Name:         airflow-postgress-db-egress
-Namespace:    prod-cbops
-Created on:   2026-03-26 19:18:41 +0530 IST
-Labels:       <none>
-Annotations:  <none>
-Spec:
-  PodSelector:     <none> (Allowing the specific traffic to all pods in this namespace)
-  Not affecting ingress traffic
-  Allowing egress traffic:
-    To Port: 5435/TCP
-    To:
-      IPBlock:
-        CIDR: 10.190.224.113/32
-        Except:
-  Policy Types: Egress
+[root@fcprodkubjump Microservices_old]# cat prod-redis-server-deployment.yaml
+# --------------------------------------------
+# Service Account (security baseline)
+# --------------------------------------------
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: redis-sa
+  namespace: backend
+
+---
+# --------------------------------------------
+# Deployment
+# --------------------------------------------
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: redis-deployment
+  namespace: backend
+
+spec:
+  replicas: 1
+
+  # Keep previous ReplicaSets for rollback
+  revisionHistoryLimit: 5
+
+  # Zero-downtime rolling update strategy
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+
+  selector:
+    matchLabels:
+      app: redis-server
+
+  template:
+    metadata:
+      labels:
+        app: redis-server
+
+    spec:
+      # Dedicated service account
+      serviceAccountName: redis-sa
+
+      # Graceful shutdown timing
+      terminationGracePeriodSeconds: 30
+
+      # Avoid automatic service env vars
+      enableServiceLinks: false
 
 
-Name:         allow-druid-lb
-Namespace:    prod-cbops
-Created on:   2026-06-04 16:11:30 +0530 IST
-Labels:       <none>
-Annotations:  <none>
-Spec:
-  PodSelector:     <none> (Allowing the specific traffic to all pods in this namespace)
-  Not affecting ingress traffic
-  Allowing egress traffic:
-    To Port: 19098/TCP
-    To:
-      IPBlock:
-        CIDR: 10.190.224.81/32
-        Except:
-    ----------
-    To Port: 53/UDP
-    To Port: 53/TCP
-    To:
-      NamespaceSelector: kubernetes.io/metadata.name=kube-system
-      PodSelector: k8s-app=kube-dns
-  Policy Types: Egress
+      # Spread pods across nodes (HA readiness)
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: redis-server
 
+      containers:
+      - name: redis-container
 
-Name:         allow-egress-to-backend
-Namespace:    prod-cbops
-Created on:   2026-03-26 13:37:25 +0530 IST
-Labels:       <none>
-Annotations:  <none>
-Spec:
-  PodSelector:     <none> (Allowing the specific traffic to all pods in this namespace)
-  Not affecting ingress traffic
-  Allowing egress traffic:
-    To Port: <any> (traffic allowed to all ports)
-    To:
-      NamespaceSelector: kubernetes.io/metadata.name=backend
-    ----------
-    To Port: 53/UDP
-    To Port: 53/TCP
-    To: <any> (traffic not restricted by destination)
-  Policy Types: Egress
+        # Use a standard Redis image
+        image: a2p05vksharbor.corp.ad.sbi/cbops/redis/redis-stack-server:latest
+        imagePullPolicy: Always
 
+        env:
+          - name: ALLOW_EMPTY_PASSWORD
+            value: "yes"
 
-Name:         allow-ldap-egress
-Namespace:    prod-cbops
-Created on:   2026-03-24 17:14:24 +0530 IST
-Labels:       <none>
-Annotations:  <none>
-Spec:
-  PodSelector:     app=login-backend
-  Not affecting ingress traffic
-  Allowing egress traffic:
-    To Port: 636/TCP
-    To:
-      IPBlock:
-        CIDR: 10.176.53.145/32
-        Except:
-    To:
-      IPBlock:
-        CIDR: 10.176.54.30/32
-        Except:
-    To:
-      IPBlock:
-        CIDR: 10.176.54.31/32
-        Except:
-    To:
-      IPBlock:
-        CIDR: 10.176.54.32/32
-        Except:
-    To:
-      IPBlock:
-        CIDR: 10.189.37.135/32
-        Except:
-    To:
-      IPBlock:
-        CIDR: 10.189.37.136/32
-        Except:
-    To:
-      IPBlock:
-        CIDR: 10.189.37.137/32
-        Except:
-    To:
-      IPBlock:
-        CIDR: 10.189.37.138/32
-        Except:
-  Policy Types: Egress
+        ports:
+        - containerPort: 6379
 
+        # Resource requests & limits for stable scheduling
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "128Mi"
+          limits:
+            cpu: "300m"
+            memory: "512Mi"
 
-Name:         allow-oracle-db-egress
-Namespace:    prod-cbops
-Created on:   2026-03-24 15:39:13 +0530 IST
-Labels:       <none>
-Annotations:  <none>
-Spec:
-  PodSelector:     <none> (Allowing the specific traffic to all pods in this namespace)
-  Not affecting ingress traffic
-  Allowing egress traffic:
-    To Port: 1523/TCP
-    To:
-      IPBlock:
-        CIDR: 10.190.224.79/32
-        Except:
-  Policy Types: Egress
+        # Startup probe prevents restart loops during initialization
+        startupProbe:
+          tcpSocket:
+            port: 6379
+          failureThreshold: 30
+          periodSeconds: 10
 
+        # Liveness probe ensures Redis is alive
+        livenessProbe:
+          tcpSocket:
+            port: 6379
+          initialDelaySeconds: 20
+          periodSeconds: 10
+          timeoutSeconds: 3
+          failureThreshold: 3
 
-Name:         allow-redis-egress
-Namespace:    prod-cbops
-Created on:   2026-03-24 19:28:56 +0530 IST
-Labels:       <none>
-Annotations:  <none>
-Spec:
-  PodSelector:     app=login-backend
-  Not affecting ingress traffic
-  Allowing egress traffic:
-    To Port: 6379/TCP
-    To:
-      PodSelector: app=redis-server
-  Policy Types: Egress
-[root@fcprodkubjump PROD-Deployment]# k get pods -n prod-cbops -o wide
-NAME                                   READY   STATUS    RESTARTS   AGE     IP               NODE                                             NOMINATED NODE   READINESS GATES
-grafana-78644d4775-b7kxx               1/1     Running   0          32m     192.168.28.48    a2p05vkscbopscls-node-pool-0-48lq6-98525-rfs7l   <none>           <none>
-react-app-deployment-ff9c97f75-bscf9   1/1     Running   0          7d19h   192.168.3.63     a2p05vkscbopscls-node-pool-0-48lq6-98525-ktcb6   <none>           <none>
-react-app-deployment-ff9c97f75-d8d6n   1/1     Running   0          40h     192.168.13.101   a2p05vkscbopscls-node-pool-0-48lq6-98525-kf8p6   <none>           <none>
-[root@fcprodkubjump PROD-Deployment]# k get pods -n logging -o wide
-NAME                   READY   STATUS    RESTARTS   AGE   IP              NODE                                             NOMINATED NODE   READINESS GATES
-loki-c74d6c988-d5nbm   1/1     Running   0          41m   192.168.32.22   a2p05vkscbopscls-node-pool-0-48lq6-98525-hmscw   <none>           <none>
+        # Readiness probe ensures service traffic only when ready
+        readinessProbe:
+          tcpSocket:
+            port: 6379
+          initialDelaySeconds: 10
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 3
+
+        # Graceful shutdown hook
+        lifecycle:
+          preStop:
+            exec:
+              command: ["/bin/sh", "-c", "sleep 10"]
+
+---
+# --------------------------------------------
+# Service (internal DNS access)
+# redis-service.be-test.svc.cluster.local
+# --------------------------------------------
+apiVersion: v1
+kind: Service
+metadata:
+  name: redis-service # This name becomes the internal DNS hostname
+  namespace: backend
+
+spec:
+  selector:
+    app: redis-server
+
+  ports:
+    - protocol: TCP
+      port: 6379
+      targetPort: 6379
+
+  type: ClusterIP
+
+---
+# --------------------------------------------
+# Horizontal Pod Autoscaler (CPU-based)
+# NOTE: Redis is usually stateful ▒ scaling should
+# be validated for your architecture.
+# --------------------------------------------
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: redis-hpa
+  namespace: backend
+
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: redis-deployment
+
+  minReplicas: 1
+  maxReplicas: 2
+
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 60
+    scaleDown:
+      stabilizationWindowSeconds: 300
+
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70
+
+---
+# --------------------------------------------
+# Pod Disruption Budget
+# Prevents downtime during node maintenance
+# --------------------------------------------
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: redis-pdb
+  namespace: backend
+
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: redis-server
+
+---
+[root@fcprodkubjump Microservices_old]#
