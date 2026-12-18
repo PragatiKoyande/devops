@@ -79,7 +79,9 @@ Events:
 
 
 --------------------------
+above is the logs in which probe are failing 
 
+and below is my manifest please guide me through the probe setup and send me file back
 
 # ================================
 # Persistent Volume Claim
