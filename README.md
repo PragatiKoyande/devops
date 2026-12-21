@@ -1,9 +1,18 @@
-[root@fcppjump ~]# k get pods -A | grep -Ei 'loki|promtail|alloy'
-logging                        loki-84bdf9b7f8-msbw4                                       1/1     Running   0              25d
-[root@fcppjump ~]# l ket svc -n logging
-bash: l: command not found...
-[root@fcppjump ~]# k get svc -n logging
-NAME   TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    AGE
-loki   ClusterIP   10.105.69.58   <none>        3100/TCP   151d
-[root@fcppjump ~]# k logs -n logging -l app=promtail --tail=100
-No resources found in logging namespace.
+kubectl exec -it <grafana-pod-name> -n prod-cbops -- \
+wget -T 5 -S -O- http://loki.logging.svc.cluster.local:3100/ready
+
+
+
+kubectl exec -it <grafana-pod-name> -n prod-cbops -- \
+wget -T 10 -O- http://loki.logging.svc.cluster.local:3100/loki/api/v1/labels
+
+
+
+kubectl exec -it loki-$(kubectl get pods -n logging -l app=loki -o jsonpath='{.items[0].metadata.name}' | sed 's/^loki-//') -n logging -- \
+wget -qO- http://localhost:3100/loki/api/v1/labels
+
+
+
+
+kubectl exec -it <loki-pod-name> -n logging -- \
+wget -qO- http://localhost:3100/loki/api/v1/labels
