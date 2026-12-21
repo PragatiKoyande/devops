@@ -1,18 +1,110 @@
-kubectl exec -it <grafana-pod-name> -n prod-cbops -- \
-wget -T 5 -S -O- http://loki.logging.svc.cluster.local:3100/ready
-
-
-
-kubectl exec -it <grafana-pod-name> -n prod-cbops -- \
-wget -T 10 -O- http://loki.logging.svc.cluster.local:3100/loki/api/v1/labels
-
-
-
-kubectl exec -it loki-$(kubectl get pods -n logging -l app=loki -o jsonpath='{.items[0].metadata.name}' | sed 's/^loki-//') -n logging -- \
-wget -qO- http://localhost:3100/loki/api/v1/labels
-
-
-
-
-kubectl exec -it <loki-pod-name> -n logging -- \
-wget -qO- http://localhost:3100/loki/api/v1/labels
+[root@fcppjump ~]# k get pods -n logging -o wide
+NAME                    READY   STATUS    RESTARTS   AGE   IP             NODE                                                  NOMINATED NODE   READINESS GATES
+loki-84bdf9b7f8-msbw4   1/1     Running   0          28d   192.168.1.32   h06vkspreprodcbopscls-node-pool-1-28vw8-qnbb2-m4vcx   <none>           <none>
+[root@fcppjump ~]# k logs -n logging deployment/loki --tail=100
+level=info ts=2026-12-21T05:42:47.12739023Z caller=index_set.go:86 msg="uploading table index_20780"
+level=info ts=2026-12-21T05:42:47.1273933Z caller=index_set.go:107 msg="finished uploading table index_20780"
+level=info ts=2026-12-21T05:42:47.127396459Z caller=index_set.go:185 msg="cleaning up unwanted indexes from table index_20780"
+level=info ts=2026-12-21T05:42:47.127399823Z caller=index_set.go:86 msg="uploading table index_20784"
+level=info ts=2026-12-21T05:42:47.127402216Z caller=index_set.go:107 msg="finished uploading table index_20784"
+level=info ts=2026-12-21T05:42:47.127407467Z caller=index_set.go:185 msg="cleaning up unwanted indexes from table index_20784"
+level=info ts=2026-12-21T05:42:47.127413164Z caller=index_set.go:86 msg="uploading table index_20791"
+level=info ts=2026-12-21T05:42:47.127415643Z caller=index_set.go:107 msg="finished uploading table index_20791"
+level=info ts=2026-12-21T05:42:47.127418746Z caller=index_set.go:185 msg="cleaning up unwanted indexes from table index_20791"
+level=info ts=2026-12-21T05:42:47.12742431Z caller=index_set.go:86 msg="uploading table index_20797"
+level=info ts=2026-12-21T05:42:47.127428601Z caller=index_set.go:107 msg="finished uploading table index_20797"
+level=info ts=2026-12-21T05:42:47.127433192Z caller=index_set.go:185 msg="cleaning up unwanted indexes from table index_20797"
+level=info ts=2026-12-21T05:42:47.127438508Z caller=index_set.go:86 msg="uploading table index_20803"
+level=info ts=2026-12-21T05:42:47.127442743Z caller=index_set.go:107 msg="finished uploading table index_20803"
+level=info ts=2026-12-21T05:42:47.127446657Z caller=index_set.go:185 msg="cleaning up unwanted indexes from table index_20803"
+level=info ts=2026-12-21T05:42:47.12745383Z caller=index_set.go:86 msg="uploading table index_20805"
+level=info ts=2026-12-21T05:42:47.127456519Z caller=index_set.go:107 msg="finished uploading table index_20805"
+level=info ts=2026-12-21T05:42:47.127459447Z caller=index_set.go:185 msg="cleaning up unwanted indexes from table index_20805"
+level=info ts=2026-12-21T05:42:47.127468308Z caller=index_set.go:86 msg="uploading table index_20808"
+level=info ts=2026-12-21T05:42:47.127471985Z caller=index_set.go:107 msg="finished uploading table index_20808"
+level=info ts=2026-12-21T05:42:47.127474808Z caller=index_set.go:185 msg="cleaning up unwanted indexes from table index_20808"
+level=info ts=2026-12-21T05:42:47.127479074Z caller=index_set.go:86 msg="uploading table index_20782"
+level=info ts=2026-12-21T05:42:47.127481633Z caller=index_set.go:107 msg="finished uploading table index_20782"
+level=info ts=2026-12-21T05:42:47.12748433Z caller=index_set.go:185 msg="cleaning up unwanted indexes from table index_20782"
+level=info ts=2026-12-21T05:42:47.127492002Z caller=index_set.go:86 msg="uploading table index_20787"
+level=info ts=2026-12-21T05:42:47.127495982Z caller=index_set.go:107 msg="finished uploading table index_20787"
+level=info ts=2026-12-21T05:42:47.127501618Z caller=index_set.go:185 msg="cleaning up unwanted indexes from table index_20787"
+level=info ts=2026-12-21T05:42:47.127507003Z caller=index_set.go:86 msg="uploading table index_20789"
+level=info ts=2026-12-21T05:42:47.127509607Z caller=index_set.go:107 msg="finished uploading table index_20789"
+level=info ts=2026-12-21T05:42:47.127512376Z caller=index_set.go:185 msg="cleaning up unwanted indexes from table index_20789"
+level=info ts=2026-12-21T05:42:47.127519519Z caller=index_set.go:86 msg="uploading table index_20790"
+level=info ts=2026-12-21T05:42:47.127522316Z caller=index_set.go:107 msg="finished uploading table index_20790"
+level=info ts=2026-12-21T05:42:47.127525212Z caller=index_set.go:185 msg="cleaning up unwanted indexes from table index_20790"
+level=info ts=2026-12-21T05:42:47.127528653Z caller=index_set.go:86 msg="uploading table index_20795"
+level=info ts=2026-12-21T05:42:47.127531135Z caller=index_set.go:107 msg="finished uploading table index_20795"
+level=info ts=2026-12-21T05:42:47.127533984Z caller=index_set.go:185 msg="cleaning up unwanted indexes from table index_20795"
+level=info ts=2026-12-21T05:42:47.127538311Z caller=index_set.go:86 msg="uploading table index_20796"
+level=info ts=2026-12-21T05:42:47.127540527Z caller=index_set.go:107 msg="finished uploading table index_20796"
+level=info ts=2026-12-21T05:42:47.127543075Z caller=index_set.go:185 msg="cleaning up unwanted indexes from table index_20796"
+level=info ts=2026-12-21T05:42:47.131792035Z caller=table_manager.go:171 index-store=boltdb-shipper-2024-01-01 msg="handing over indexes to shipper"
+level=info ts=2026-12-21T05:42:47.131855129Z caller=table.go:318 msg="handing over indexes to shipper index_20789"
+level=info ts=2026-12-21T05:42:47.131861546Z caller=table.go:334 msg="finished handing over table index_20789"
+level=info ts=2026-12-21T05:42:47.131880887Z caller=table.go:318 msg="handing over indexes to shipper index_20781"
+level=info ts=2026-12-21T05:42:47.131884264Z caller=table.go:334 msg="finished handing over table index_20781"
+level=info ts=2026-12-21T05:42:47.1318986Z caller=table.go:318 msg="handing over indexes to shipper index_20794"
+level=info ts=2026-12-21T05:42:47.131901979Z caller=table.go:334 msg="finished handing over table index_20794"
+level=info ts=2026-12-21T05:42:47.13191525Z caller=table.go:318 msg="handing over indexes to shipper index_20797"
+level=info ts=2026-12-21T05:42:47.13191821Z caller=table.go:334 msg="finished handing over table index_20797"
+level=info ts=2026-12-21T05:42:47.131929625Z caller=table.go:318 msg="handing over indexes to shipper index_20788"
+level=info ts=2026-12-21T05:42:47.131932376Z caller=table.go:334 msg="finished handing over table index_20788"
+level=info ts=2026-12-21T05:42:47.131944314Z caller=table.go:318 msg="handing over indexes to shipper index_20798"
+level=info ts=2026-12-21T05:42:47.131947658Z caller=table.go:334 msg="finished handing over table index_20798"
+level=info ts=2026-12-21T05:42:47.131976304Z caller=table.go:318 msg="handing over indexes to shipper index_20802"
+level=info ts=2026-12-21T05:42:47.131979974Z caller=table.go:334 msg="finished handing over table index_20802"
+level=info ts=2026-12-21T05:42:47.131994109Z caller=table.go:318 msg="handing over indexes to shipper index_20795"
+level=info ts=2026-12-21T05:42:47.131997418Z caller=table.go:334 msg="finished handing over table index_20795"
+level=info ts=2026-12-21T05:42:47.132022844Z caller=table.go:318 msg="handing over indexes to shipper index_20804"
+level=info ts=2026-12-21T05:42:47.132026421Z caller=table.go:334 msg="finished handing over table index_20804"
+level=info ts=2026-12-21T05:42:47.132041959Z caller=table.go:318 msg="handing over indexes to shipper index_20780"
+level=info ts=2026-12-21T05:42:47.132045517Z caller=table.go:334 msg="finished handing over table index_20780"
+level=info ts=2026-12-21T05:42:47.132057048Z caller=table.go:318 msg="handing over indexes to shipper index_20783"
+level=info ts=2026-12-21T05:42:47.132060224Z caller=table.go:334 msg="finished handing over table index_20783"
+level=info ts=2026-12-21T05:42:47.132074176Z caller=table.go:318 msg="handing over indexes to shipper index_20785"
+level=info ts=2026-12-21T05:42:47.132077254Z caller=table.go:334 msg="finished handing over table index_20785"
+level=info ts=2026-12-21T05:42:47.132090252Z caller=table.go:318 msg="handing over indexes to shipper index_20787"
+level=info ts=2026-12-21T05:42:47.132097787Z caller=table.go:334 msg="finished handing over table index_20787"
+level=info ts=2026-12-21T05:42:47.136315163Z caller=table.go:318 msg="handing over indexes to shipper index_20792"
+level=info ts=2026-12-21T05:42:47.136343443Z caller=table.go:334 msg="finished handing over table index_20792"
+level=info ts=2026-12-21T05:42:47.136388076Z caller=table.go:318 msg="handing over indexes to shipper index_20796"
+level=info ts=2026-12-21T05:42:47.136393521Z caller=table.go:334 msg="finished handing over table index_20796"
+level=info ts=2026-12-21T05:42:47.136414599Z caller=table.go:318 msg="handing over indexes to shipper index_20803"
+level=info ts=2026-12-21T05:42:47.136421294Z caller=table.go:334 msg="finished handing over table index_20803"
+level=info ts=2026-12-21T05:42:47.136442486Z caller=table.go:318 msg="handing over indexes to shipper index_20782"
+level=info ts=2026-12-21T05:42:47.136447419Z caller=table.go:334 msg="finished handing over table index_20782"
+level=info ts=2026-12-21T05:42:47.136466395Z caller=table.go:318 msg="handing over indexes to shipper index_20790"
+level=info ts=2026-12-21T05:42:47.13647101Z caller=table.go:334 msg="finished handing over table index_20790"
+level=info ts=2026-12-21T05:42:47.136514141Z caller=table.go:318 msg="handing over indexes to shipper index_20793"
+level=info ts=2026-12-21T05:42:47.136519466Z caller=table.go:334 msg="finished handing over table index_20793"
+level=info ts=2026-12-21T05:42:47.136538734Z caller=table.go:318 msg="handing over indexes to shipper index_20805"
+level=info ts=2026-12-21T05:42:47.136543568Z caller=table.go:334 msg="finished handing over table index_20805"
+level=info ts=2026-12-21T05:42:47.136563934Z caller=table.go:318 msg="handing over indexes to shipper index_20808"
+level=info ts=2026-12-21T05:42:47.136572126Z caller=table.go:334 msg="finished handing over table index_20808"
+level=info ts=2026-12-21T05:42:47.136604389Z caller=table.go:318 msg="handing over indexes to shipper index_20806"
+level=info ts=2026-12-21T05:42:47.136608846Z caller=table.go:334 msg="finished handing over table index_20806"
+level=info ts=2026-12-21T05:42:47.136627431Z caller=table.go:318 msg="handing over indexes to shipper index_20779"
+level=info ts=2026-12-21T05:42:47.136631231Z caller=table.go:334 msg="finished handing over table index_20779"
+level=info ts=2026-12-21T05:42:47.136648576Z caller=table.go:318 msg="handing over indexes to shipper index_20784"
+level=info ts=2026-12-21T05:42:47.136657897Z caller=table.go:334 msg="finished handing over table index_20784"
+level=info ts=2026-12-21T05:42:47.136678971Z caller=table.go:318 msg="handing over indexes to shipper index_20786"
+level=info ts=2026-12-21T05:42:47.136682865Z caller=table.go:334 msg="finished handing over table index_20786"
+level=info ts=2026-12-21T05:42:47.136704997Z caller=table.go:318 msg="handing over indexes to shipper index_20791"
+level=info ts=2026-12-21T05:42:47.136709156Z caller=table.go:334 msg="finished handing over table index_20791"
+level=info ts=2026-12-21T05:42:47.136728509Z caller=table.go:318 msg="handing over indexes to shipper index_20799"
+level=info ts=2026-12-21T05:42:47.136733243Z caller=table.go:334 msg="finished handing over table index_20799"
+level=info ts=2026-12-21T05:42:47.136749689Z caller=table.go:318 msg="handing over indexes to shipper index_20800"
+level=info ts=2026-12-21T05:42:47.136753732Z caller=table.go:334 msg="finished handing over table index_20800"
+level=info ts=2026-12-21T05:42:47.136773119Z caller=table.go:318 msg="handing over indexes to shipper index_20801"
+level=info ts=2026-12-21T05:42:47.136778048Z caller=table.go:334 msg="finished handing over table index_20801"
+level=info ts=2026-12-21T05:42:47.136796093Z caller=table.go:318 msg="handing over indexes to shipper index_20807"
+level=info ts=2026-12-21T05:42:47.136800598Z caller=table.go:334 msg="finished handing over table index_20807"
+[root@fcppjump ~]# k get pods -n pp-cbops -o wide
+NAME                                   READY   STATUS    RESTARTS   AGE   IP             NODE                                                  NOMINATED NODE   READINESS GATES
+grafana-9d6987dbb-6krg7                1/1     Running   0          11d   192.168.2.38   h06vkspreprodcbopscls-node-pool-1-28vw8-qnbb2-9gq7g   <none>           <none>
+react-app-deployment-cfbc66d7f-w5vcl   1/1     Running   0          11d   192.168.2.39   h06vkspreprodcbopscls-node-pool-1-28vw8-qnbb2-9gq7g   <none>           <none>
+[root@fcppjump ~]# kubectl exec -it grafana-9d6987dbb-6krg7 -n pp-cbops -- wget -T 5 -S -O- http://loki.logging.svc.cluster.local:3100/ready
+error: Internal error occurred: Internal error occurred: error executing command in container: failed to exec in container: failed to start exec "a17179144e6d6c9facd309fa02253278bc76b990ddab936a02ae51dc7e26278c": OCI runtime exec failed: exec failed: unable to start container process: exec: "wget": executable file not found in $PATH
