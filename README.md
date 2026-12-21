@@ -1,1 +1,1 @@
-label_keys $kubernetes['namespace_name'],$kubernetes['pod_name'],$kubernetes['container_name']
+{job="fluentbit"} | json | namespace_name="pp-cbops"
