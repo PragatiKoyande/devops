@@ -1,6 +1,6 @@
-kubectl logs analytics-deployment-6f9f689fd8-4nsds -n backend --since=30m | \
-grep -i -B5 -A15 -E 'prometheus|micrometer|metrics|exception|error'
-2026-12-21T06:49:24.457Z ERROR 1 --- [AnalyticsService] [-handler-125588] c.f.a.exception.GlobalExceptionHandler   : Unhandled Exception occurred:
+part 2::
+
+2026-12-21T06:52:24.457Z ERROR 1 --- [AnalyticsService] [-handler-125659] c.f.a.exception.GlobalExceptionHandler   : Unhandled Exception occurred:
 
 org.springframework.web.servlet.resource.NoResourceFoundException: No static resource metrics for request '/metrics'.
         at org.springframework.web.servlet.resource.ResourceHttpRequestHandler.handleRequest(ResourceHttpRequestHandler.java:527) ~[spring-webmvc-7.0.9.jar!/:7.0.9]
@@ -58,7 +58,7 @@ org.springframework.web.servlet.resource.NoResourceFoundException: No static res
         at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74) ~[tomcat-embed-core-11.0.26.jar!/:na]
         at java.base/java.lang.VirtualThread.run(VirtualThread.java:329) ~[na:na]
 
-2026-12-21T06:50:24.457Z ERROR 1 --- [AnalyticsService] [-handler-125611] c.f.a.exception.GlobalExceptionHandler   : Unhandled Exception occurred:
+2026-12-21T06:53:24.456Z ERROR 1 --- [AnalyticsService] [-handler-125682] c.f.a.exception.GlobalExceptionHandler   : Unhandled Exception occurred:
 
 org.springframework.web.servlet.resource.NoResourceFoundException: No static resource metrics for request '/metrics'.
         at org.springframework.web.servlet.resource.ResourceHttpRequestHandler.handleRequest(ResourceHttpRequestHandler.java:527) ~[spring-webmvc-7.0.9.jar!/:7.0.9]
@@ -116,7 +116,7 @@ org.springframework.web.servlet.resource.NoResourceFoundException: No static res
         at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74) ~[tomcat-embed-core-11.0.26.jar!/:na]
         at java.base/java.lang.VirtualThread.run(VirtualThread.java:329) ~[na:na]
 
-2026-12-21T06:50:48.022Z ERROR 1 --- [AnalyticsService] [-handler-125621] c.f.a.exception.GlobalExceptionHandler   : Unhandled Exception occurred:
+2026-12-21T06:54:24.456Z ERROR 1 --- [AnalyticsService] [-handler-125705] c.f.a.exception.GlobalExceptionHandler   : Unhandled Exception occurred:
 
 org.springframework.web.servlet.resource.NoResourceFoundException: No static resource metrics for request '/metrics'.
         at org.springframework.web.servlet.resource.ResourceHttpRequestHandler.handleRequest(ResourceHttpRequestHandler.java:527) ~[spring-webmvc-7.0.9.jar!/:7.0.9]
@@ -174,7 +174,7 @@ org.springframework.web.servlet.resource.NoResourceFoundException: No static res
         at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74) ~[tomcat-embed-core-11.0.26.jar!/:na]
         at java.base/java.lang.VirtualThread.run(VirtualThread.java:329) ~[na:na]
 
-2026-12-21T06:51:24.457Z ERROR 1 --- [AnalyticsService] [-handler-125635] c.f.a.exception.GlobalExceptionHandler   : Unhandled Exception occurred:
+2026-12-21T06:55:24.456Z ERROR 1 --- [AnalyticsService] [-handler-125728] c.f.a.exception.GlobalExceptionHandler   : Unhandled Exception occurred:
 
 org.springframework.web.servlet.resource.NoResourceFoundException: No static resource metrics for request '/metrics'.
         at org.springframework.web.servlet.resource.ResourceHttpRequestHandler.handleRequest(ResourceHttpRequestHandler.java:527) ~[spring-webmvc-7.0.9.jar!/:7.0.9]
@@ -232,9 +232,9 @@ org.springframework.web.servlet.resource.NoResourceFoundException: No static res
         at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74) ~[tomcat-embed-core-11.0.26.jar!/:na]
         at java.base/java.lang.VirtualThread.run(VirtualThread.java:329) ~[na:na]
 
-2026-12-21T06:51:29.608Z ERROR 1 --- [AnalyticsService] [-handler-125638] c.f.a.exception.GlobalExceptionHandler   : Unhandled Exception occurred:
+2026-12-21T06:56:24.456Z ERROR 1 --- [AnalyticsService] [-handler-125751] c.f.a.exception.GlobalExceptionHandler   : Unhandled Exception occurred:
 
-org.springframework.web.servlet.resource.NoResourceFoundException: No static resource actuator/prometheus for request '/actuator/prometheus'.
+org.springframework.web.servlet.resource.NoResourceFoundException: No static resource metrics for request '/metrics'.
         at org.springframework.web.servlet.resource.ResourceHttpRequestHandler.handleRequest(ResourceHttpRequestHandler.java:527) ~[spring-webmvc-7.0.9.jar!/:7.0.9]
         at org.springframework.web.servlet.mvc.HttpRequestHandlerAdapter.handle(HttpRequestHandlerAdapter.java:50) ~[spring-webmvc-7.0.9.jar!/:7.0.9]
         at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963) ~[spring-webmvc-7.0.9.jar!/:7.0.9]
@@ -274,23 +274,3 @@ org.springframework.web.servlet.resource.NoResourceFoundException: No static res
         at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:243) ~[spring-security-web-7.1.0.jar!/:7.1.0]
         at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:230) ~[spring-security-web-7.1.0.jar!/:7.1.0]
 --
-        at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.26.jar!/:na]
-        at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:166) ~[tomcat-embed-core-11.0.26.jar!/:na]
-        at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77) ~[tomcat-embed-core-11.0.26.jar!/:na]
-        at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:540) ~[tomcat-embed-core-11.0.26.jar!/:na]
-        at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115) ~[tomcat-embed-core-11.0.26.jar!/:na]
-        at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86) ~[tomcat-embed-core-11.0.26.jar!/:na]
-        at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71) ~[tomcat-embed-core-11.0.26.jar!/:na]
-        at org.apache.catalina.valves.RemoteIpValve.invoke(RemoteIpValve.java:734) ~[tomcat-embed-core-11.0.26.jar!/:na]
-        at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347) ~[tomcat-embed-core-11.0.26.jar!/:na]
-        at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:408) ~[tomcat-embed-core-11.0.26.jar!/:na]
-        at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71) ~[tomcat-embed-core-11.0.26.jar!/:na]
-        at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1307) ~[tomcat-embed-core-11.0.26.jar!/:na]
-        at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2201) ~[tomcat-embed-core-11.0.26.jar!/:na]
-        at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74) ~[tomcat-embed-core-11.0.26.jar!/:na]
-        at java.base/java.lang.VirtualThread.run(VirtualThread.java:329) ~[na:na]
-
-
-
-
-breaking in parts 3 part 
