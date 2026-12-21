@@ -31,3 +31,15 @@ writing to stdout
 ready
 -                    100% |*********************************************************************************************************************************************************************************************|     6  0:00:00 ETA
 written to stdout
+
+
+---------------------------------------
+
+
+[root@fcppjump ~]# k get svc -n logging -o wide
+NAME   TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    AGE    SELECTOR
+loki   ClusterIP   10.105.69.58   <none>        3100/TCP   153d   app=loki
+[root@fcppjump ~]# k get endpoints -n logging
+Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice
+NAME   ENDPOINTS           AGE
+loki   192.168.1.32:3100   153d
