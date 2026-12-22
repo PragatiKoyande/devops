@@ -1,7 +1,4 @@
-k config view --minify \
--o 'jsonpath={.clusters[0].cluster.server}{"\n"}'
+SOURCEPOD='your-original-redis-pod-name'
 
-
-
-k get namespace backend \
--o 'jsonpath={.metadata.uid}{"\n"}'
+k get pod "$SOURCEPOD" \
+-o 'jsonpath={.status.containerStatuses[?(@.name=="redis")].imageID}{"\n"}'
