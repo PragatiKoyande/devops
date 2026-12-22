@@ -1,9 +1,7 @@
-CFG=/media/DEV-DEPLOYMENT/h06vksuatcbopsc1s-kubeconfig.conf
+k config view --minify \
+-o 'jsonpath={.clusters[0].cluster.server}{"\n"}'
 
-CTX='h06vksuatcbopsc1s-admin@h06vksuatcbopsc1s'
 
-k() {
-  kubectl --kubeconfig "$CFG" \
-    --context "$CTX" \
-    -n backend "$@"
-}
+
+k get namespace backend \
+-o 'jsonpath={.metadata.uid}{"\n"}'
