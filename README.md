@@ -1,23 +1,6 @@
-apiVersion: v1
-kind: Pod
-metadata:
-  name: debezium-maintenance
-  namespace: backend
-spec:
-  restartPolicy: Never
-  securityContext:
-    fsGroup: 1000
-  containers:
-    - name: maintenance
-      image: h06vksharbor.corp.ad.sbi/cbops/cp-kafka:v1
-      command: ["/bin/bash", "-c", "sleep 3600"]
-      securityContext:
-        runAsUser: 1000
-        runAsGroup: 1000
-      volumeMounts:
-        - name: data-volume
-          mountPath: /debezium/data
-  volumes:
-    - name: data-volume
-      persistentVolumeClaim:
-        claimName: debezium-pvc
+D:\pragati\HELM_LATEST_26082026>k apply -f debezium-maintenance.yaml
+pod/debezium-maintenance created
+
+D:\pragati\HELM_LATEST_26082026>k get pod debezium-maintenance -n backend
+NAME                   READY   STATUS    RESTARTS   AGE
+debezium-maintenance   1/1     Running   0          20s
