@@ -1,17 +1,26 @@
-k exec -n backend debezium-maintenance -- mv /debezium/data/offsets.dat /debezium/data/offsets.dat.stale
+docker login nonprod-harbor.company.com
 
 
 
-k exec -n backend debezium-maintenance -- ls -lah /debezium/data
+docker pull nonprod-harbor.company.com/cbops/voucher-service:SIT01
 
 
 
-k delete pod debezium-maintenance -n backend
+docker save -o voucher-service.tar nonprod-harbor.company.com/cbops/voucher-service:SIT01
 
 
 
-k get pod debezium-maintenance -n backend
+_------_------
+
+
+docker login prod-harbor.company.com
+
+
+docker load -i voucher-service.tar
 
 
 
-k scale deployment debezium-server -n backend --replicas=1
+docker tag nonprod-harbor.company.com/cbops/voucher-service:SIT01 prod-harbor.company.com/cbops/voucher-service:PROD01
+
+
+docker push prod-harbor.company.com/cbops/voucher-service:PROD01
