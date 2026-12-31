@@ -1,11 +1,13 @@
-D:\pragati\HELM_LATEST_26082026>k get pvc loki-pvc -n logging -o yaml > loki-pvc-backup.yaml
 
-D:\pragati\HELM_LATEST_26082026>k delete pvc loki-pvc -n logging
-persistentvolumeclaim "loki-pvc" deleted
-
-D:\pragati\HELM_LATEST_26082026>k get pvc -n logging
-No resources found in logging namespace.
-
-D:\pragati\HELM_LATEST_26082026>k get pv | findstr e9478922
-
-D:\pragati\HELM_LATEST_26082026>
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: loki-pvc
+  namespace: logging
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: h06-vks-sp-6
+  resources:
+    requests:
+      storage: 100Gi
