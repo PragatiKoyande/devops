@@ -1,6 +1,2 @@
-k patch deployment loki -n logging --type=merge -p "{\"spec\":{\"strategy\":{\"type\":\"Recreate\"}}}"
-
-
-
-
-k patch deployment loki -n logging --type=strategic -p "{\"spec\":{\"template\":{\"spec\":{\"containers\":[{\"name\":\"loki\",\"volumeMounts\":[{\"name\":\"tmp-storage\",\"mountPath\":\"/tmp\"}]}],\"volumes\":[{\"name\":\"tmp-storage\",\"emptyDir\":{\"sizeLimit\":\"1Gi\"}}]}}}}"
+D:\pragati\HELM_LATEST_26082026>k patch deployment loki -n logging --type=merge -p "{\"spec\":{\"strategy\":{\"type\":\"Recreate\"}}}"
+The Deployment "loki" is invalid: spec.strategy.rollingUpdate: Forbidden: may not be specified when strategy `type` is 'Recreate'
