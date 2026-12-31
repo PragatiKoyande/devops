@@ -1,141 +1,23 @@
+D:\pragati\HELM_LATEST_26082026>k get pvc loki-pvc -n logging -o wide
+NAME       STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE   VOLUMEMODE
+loki-pvc   Bound    pvc-e9478922-e85a-4419-9291-d367e6a8e505   100Gi      RWO            h06-vks-sp-6   <unset>                 97d   Filesystem
 
-D:\pragati\HELM_LATEST_26082026>k get deployment loki -n logging -o yaml
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  annotations:
-    deployment.kubernetes.io/revision: "1"
-    kubectl.kubernetes.io/last-applied-configuration: |
-      {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"loki","namespace":"logging"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"loki"}},"strategy":{"rollingUpdate":{"maxSurge":1,"maxUnavailable":0},"type":"RollingUpdate"},"template":{"metadata":{"labels":{"app":"loki"}},"spec":{"containers":[{"args":["-config.file=/etc/loki/loki.yaml"],"image":"h06vksharbor.corp.ad.sbi/cbops/grafana/loki:2.9.4","lifecycle":{"preStop":{"exec":{"command":["/bin/sh","-c","sleep 20"]}}},"livenessProbe":{"failureThreshold":5,"httpGet":{"path":"/ready","port":3100},"initialDelaySeconds":30,"periodSeconds":20},"name":"loki","ports":[{"containerPort":3100}],"readinessProbe":{"failureThreshold":5,"httpGet":{"path":"/ready","port":3100},"initialDelaySeconds":10,"periodSeconds":10},"resources":{"limits":{"cpu":"1","memory":"1Gi"},"requests":{"cpu":"250m","memory":"512Mi"}},"securityContext":{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true},"startupProbe":{"failureThreshold":30,"httpGet":{"path":"/ready","port":3100},"periodSeconds":10},"volumeMounts":[{"mountPath":"/etc/loki","name":"config","readOnly":true},{"mountPath":"/var/loki","name":"storage"}]}],"securityContext":{"fsGroup":10001},"serviceAccountName":"loki-sa","terminationGracePeriodSeconds":60,"topologySpreadConstraints":[{"labelSelector":{"matchLabels":{"app":"loki"}},"maxSkew":1,"topologyKey":"kubernetes.io/hostname","whenUnsatisfiable":"ScheduleAnyway"}],"volumes":[{"configMap":{"name":"loki-config"},"name":"config"},{"name":"storage","persistentVolumeClaim":{"claimName":"loki-pvc"}}]}}}}
-  creationTimestamp: "2026-09-25T10:11:09Z"
-  generation: 1
-  name: loki
-  namespace: logging
-  resourceVersion: "221235347"
-  uid: c4a08cd8-8b13-4f31-a11a-a6a7b1519204
-spec:
-  progressDeadlineSeconds: 600
-  replicas: 1
-  revisionHistoryLimit: 10
-  selector:
-    matchLabels:
-      app: loki
-  strategy:
-    rollingUpdate:
-      maxSurge: 1
-      maxUnavailable: 0
-    type: RollingUpdate
-  template:
-    metadata:
-      labels:
-        app: loki
-    spec:
-      containers:
-      - args:
-        - -config.file=/etc/loki/loki.yaml
-        image: h06vksharbor.corp.ad.sbi/cbops/grafana/loki:2.9.4
-        imagePullPolicy: IfNotPresent
-        lifecycle:
-          preStop:
-            exec:
-              command:
-              - /bin/sh
-              - -c
-              - sleep 20
-        livenessProbe:
-          failureThreshold: 5
-          httpGet:
-            path: /ready
-            port: 3100
-            scheme: HTTP
-          initialDelaySeconds: 30
-          periodSeconds: 20
-          successThreshold: 1
-          timeoutSeconds: 1
-        name: loki
-        ports:
-        - containerPort: 3100
-          protocol: TCP
-        readinessProbe:
-          failureThreshold: 5
-          httpGet:
-            path: /ready
-            port: 3100
-            scheme: HTTP
-          initialDelaySeconds: 10
-          periodSeconds: 10
-          successThreshold: 1
-          timeoutSeconds: 1
-        resources:
-          limits:
-            cpu: "1"
-            memory: 1Gi
-          requests:
-            cpu: 250m
-            memory: 512Mi
-        securityContext:
-          allowPrivilegeEscalation: false
-          capabilities:
-            drop:
-            - ALL
-          readOnlyRootFilesystem: true
-        startupProbe:
-          failureThreshold: 30
-          httpGet:
-            path: /ready
-            port: 3100
-            scheme: HTTP
-          periodSeconds: 10
-          successThreshold: 1
-          timeoutSeconds: 1
-        terminationMessagePath: /dev/termination-log
-        terminationMessagePolicy: File
-        volumeMounts:
-        - mountPath: /etc/loki
-          name: config
-          readOnly: true
-        - mountPath: /var/loki
-          name: storage
-      dnsPolicy: ClusterFirst
-      restartPolicy: Always
-      schedulerName: default-scheduler
-      securityContext:
-        fsGroup: 10001
-      serviceAccount: loki-sa
-      serviceAccountName: loki-sa
-      terminationGracePeriodSeconds: 60
-      topologySpreadConstraints:
-      - labelSelector:
-          matchLabels:
-            app: loki
-        maxSkew: 1
-        topologyKey: kubernetes.io/hostname
-        whenUnsatisfiable: ScheduleAnyway
-      volumes:
-      - configMap:
-          defaultMode: 420
-          name: loki-config
-        name: config
-      - name: storage
-        persistentVolumeClaim:
-          claimName: loki-pvc
-status:
-  availableReplicas: 1
-  conditions:
-  - lastTransitionTime: "2026-09-25T10:11:09Z"
-    lastUpdateTime: "2026-09-25T10:12:00Z"
-    message: ReplicaSet "loki-58886b45cd" has successfully progressed.
-    reason: NewReplicaSetAvailable
-    status: "True"
-    type: Progressing
-  - lastTransitionTime: "2026-12-31T11:29:28Z"
-    lastUpdateTime: "2026-12-31T11:29:28Z"
-    message: Deployment has minimum availability.
-    reason: MinimumReplicasAvailable
-    status: "True"
-    type: Available
-  observedGeneration: 1
-  readyReplicas: 1
-  replicas: 1
-  terminatingReplicas: 0
-  updatedReplicas: 1
+D:\pragati\HELM_LATEST_26082026>k describe pvc loki-pvc -n logging
+Name:          loki-pvc
+Namespace:     logging
+StorageClass:  h06-vks-sp-6
+Status:        Bound
+Volume:        pvc-e9478922-e85a-4419-9291-d367e6a8e505
+Labels:        <none>
+Annotations:   pv.kubernetes.io/bind-completed: yes
+               pv.kubernetes.io/bound-by-controller: yes
+               volume.beta.kubernetes.io/storage-provisioner: csi.vsphere.vmware.com
+               volume.kubernetes.io/storage-provisioner: csi.vsphere.vmware.com
+               volumehealth.storage.kubernetes.io/health: accessible
+               volumehealth.storage.kubernetes.io/health-timestamp: Fri Sep 25 10:13:02 UTC 2026
+Finalizers:    [kubernetes.io/pvc-protection]
+Capacity:      100Gi
+Access Modes:  RWO
+VolumeMode:    Filesystem
+Used By:       loki-58886b45cd-fhpdj
+Events:        <none>
