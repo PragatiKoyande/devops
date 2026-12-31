@@ -1,3 +1,4 @@
+
 # ================================
 # Persistent Volume Claim
 # ================================
@@ -13,6 +14,7 @@ spec:
   resources:
     requests:
       storage: 100Gi
+
 ---
 # ================================
 # Service Account
@@ -23,6 +25,7 @@ metadata:
   name: loki-sa
   namespace: logging
 automountServiceAccountToken: false
+
 ---
 # ================================
 # Pod Disruption Budget
@@ -37,6 +40,7 @@ spec:
   selector:
     matchLabels:
       app: loki
+
 ---
 # ================================
 # Deployment
@@ -49,11 +53,9 @@ metadata:
 spec:
   replicas: 1
 
+  # Recreate avoids overlapping pods mounting the same RWO PVC
   strategy:
-    type: RollingUpdate
-    rollingUpdate:
-      maxUnavailable: 0
-      maxSurge: 1
+    type: Recreate
 
   selector:
     matchLabels:
@@ -87,6 +89,8 @@ spec:
 
           ports:
             - containerPort: 3100
+              name: http
+              protocol: TCP
 
           resources:
             requests:
@@ -122,7 +126,7 @@ spec:
           lifecycle:
             preStop:
               exec:
-                command: ["/bin/sh","-c","sleep 20"]
+                command: ["/bin/sh", "-c", "sleep 20"]
 
           securityContext:
             allowPrivilegeEscalation: false
@@ -135,16 +139,28 @@ spec:
             - name: config
               mountPath: /etc/loki
               readOnly: true
+
             - name: storage
               mountPath: /var/loki
+
+            # Writable temporary storage for Loki compactor
+            - name: tmp-storage
+              mountPath: /tmp
 
       volumes:
         - name: config
           configMap:
             name: loki-config
+
         - name: storage
           persistentVolumeClaim:
             claimName: loki-pvc
+
+        # Temporary storage; contents are removed when the pod is recreated
+        - name: tmp-storage
+          emptyDir:
+            sizeLimit: 1Gi
+
 ---
 # ================================
 # Service
@@ -162,6 +178,7 @@ spec:
     - port: 3100
       targetPort: 3100
       protocol: TCP
+
 ---
 # ================================
 # Network Policy
@@ -188,7 +205,3 @@ spec:
   egress:
     - to:
         - namespaceSelector: {}
-
-
-
-        this my configuration file for loki- can you please add on all the required changes we did right from adding pvc and tmp changes and send me back the correct entire file
