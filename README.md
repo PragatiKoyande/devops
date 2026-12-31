@@ -1,24 +1,8 @@
-cat > grafana-identity-check.yaml <<'EOF'
-apiVersion: v1
-kind: Pod
-metadata:
-  name: grafana-identity-check
-  namespace: uat-cbops1
-spec:
-  restartPolicy: Never
-  containers:
-    - name: check
-      image: h06vksharbor.corp.ad.sbi/cbops/grafana/grafana:13.2.3
-      command: ["/usr/bin/id"]
-EOF
-
-
-
-
-k apply -f grafana-identity-check.yaml
-
-
-k get pod grafana-identity-check -n uat-cbops1
-
-
-k logs grafana-identity-check -n uat-cbops1
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age   From               Message
+  ----     ------     ----  ----               -------
+  Normal   Scheduled  29s   default-scheduler  Successfully assigned uat-cbops1/grafana-identity-check to h06vksuat1cbopscls-node-pool-1-8qvhf-xttdr-645c9
+  Normal   Pulled     29s   kubelet            spec.containers{check}: Container image "h06vksharbor.corp.ad.sbi/cbops/grafana/grafana:13.2.3" already present on machine and can be accessed by the pod
+  Normal   Created    29s   kubelet            spec.containers{check}: Container created
+  Warning  Failed     29s   kubelet            spec.containers{check}: Error: failed to create containerd task: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: "/usr/bin/id": stat /usr/bin/id: no such file or directory
