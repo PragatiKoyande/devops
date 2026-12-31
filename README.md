@@ -1,9 +1,1 @@
-(airflow)command -v setpriv
-/usr/bin/setpriv
-(airflow)command -v su
-/usr/bin/su
-(airflow)command -v runuser
-/usr/sbin/runuser
-(airflow)stat -c '%u:%g %a %n' /var/lib/grafana /var/lib/grafana/grafana.db
-0:472 2775 /var/lib/grafana
-472:472 660 /var/lib/grafana/grafana.db
+setpriv --reuid=472 --regid=472 --clear-groups /usr/bin/sh -c 'id; test -r /var/lib/grafana/grafana.db && echo "DB readable"; test -w /var/lib/grafana/grafana.db && echo "DB writable"; test -w /var/lib/grafana && echo "Directory writable"'
