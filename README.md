@@ -45,6 +45,10 @@ spec:
     spec:
       terminationGracePeriodSeconds: 20
 
+      securityContext:
+        supplementalGroups:
+          - 472
+
       affinity:
         podAntiAffinity:
           preferredDuringSchedulingIgnoredDuringExecution:
@@ -139,7 +143,3 @@ spec:
   ports:
     - port: 3000
       targetPort: 3000
-
-
-
-where to add in this file please add and send me entire file as it is
