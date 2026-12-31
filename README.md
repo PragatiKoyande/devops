@@ -1,24 +1,19 @@
-apiVersion: v1
-kind: Pod
-metadata:
-  name: grafana-maintenance
-  namespace: uat-cbops1
-spec:
-  restartPolicy: Never
-  containers:
-    - name: maintenance
-      image: h06vksharbor.corp.ad.sbi/cbops/airflow/airflow-latest:v3
-      command:
-        - /usr/bin/sh
-        - -c
-        - sleep 36000
-      securityContext:
-        runAsUser: 0
-        runAsGroup: 0
-      volumeMounts:
-        - name: grafana-storage
-          mountPath: /var/lib/grafana
-  volumes:
-    - name: grafana-storage
-      persistentVolumeClaim:
-        claimName: grafana-pvc
+k exec -it grafana-maintenance -n uat-cbops1 -- /usr/bin/sh
+
+
+id
+
+ls -ld /var/lib/grafana
+
+ls -lah /var/lib/grafana/
+
+stat /var/lib/grafana/grafana.db
+
+touch /var/lib/grafana/test-write
+
+
+
+
+ls -lah /var/lib/grafana/grafana.db*
+
+
