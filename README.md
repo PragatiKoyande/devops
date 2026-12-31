@@ -1,1 +1,1 @@
-chmod 640 /var/lib/grafana/grafana.db
+stat -c '%u:%g %a %n' /var/lib/grafana/grafana.db
