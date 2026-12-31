@@ -1,41 +1,308 @@
-voucher-service-deployment-865cb79c6-d4t6k            1/1     Running            0               41h
-[root@fcuatgateway UAT-Grafana]# k logs grafana-59c4cc88df-ggkpp -f
-logger=settings t=2026-12-31T05:40:04.878714863Z level=info msg="Starting Grafana" version=13.2.3 commit=90ffed056f0884267356c12a0eeb72a022af53f1 branch=release-13.2.3#patched compiled=2026-09-28T20:55:24Z
-logger=settings t=2026-12-31T05:40:04.879348469Z level=info msg="Unified migration configs enforced" storage_type=unified target=[all]
-logger=settings t=2026-12-31T05:40:04.879375034Z level=info msg="Enforcing mode 5 for resource in unified storage" resource=dashboards.dashboard.grafana.app
-logger=settings t=2026-12-31T05:40:04.879379305Z level=info msg="Enforcing mode 5 for resource in unified storage" resource=playlists.playlist.grafana.app
-logger=settings t=2026-12-31T05:40:04.879381603Z level=info msg="Enforcing mode 5 for resource in unified storage" resource=folders.folder.grafana.app
-logger=settings t=2026-12-31T05:40:04.879383508Z level=info msg="Enforcing mode 5 for resource in unified storage" resource=shorturls.shorturl.grafana.app
-logger=settings t=2026-12-31T05:40:04.879497342Z level=info msg="Config loaded from" file=/usr/share/grafana/conf/defaults.ini
-logger=settings t=2026-12-31T05:40:04.879504873Z level=info msg="Config loaded from" file=/etc/grafana/grafana.ini
-logger=settings t=2026-12-31T05:40:04.879507299Z level=info msg="Config overridden from command line" arg="default.log.mode=console"
-logger=settings t=2026-12-31T05:40:04.879509577Z level=info msg="Config overridden from Environment variable" var="GF_PATHS_DATA=/var/lib/grafana"
-logger=settings t=2026-12-31T05:40:04.879511631Z level=info msg="Config overridden from Environment variable" var="GF_PATHS_LOGS=/var/log/grafana"
-logger=settings t=2026-12-31T05:40:04.87951369Z level=info msg="Config overridden from Environment variable" var="GF_PATHS_PLUGINS=/var/lib/grafana/plugins"
-logger=settings t=2026-12-31T05:40:04.879515447Z level=info msg="Config overridden from Environment variable" var="GF_PATHS_PROVISIONING=/etc/grafana/provisioning"
-logger=settings t=2026-12-31T05:40:04.879517281Z level=info msg="Config overridden from Environment variable" var="GF_SERVER_HTTP_ADDR=0.0.0.0"
-logger=settings t=2026-12-31T05:40:04.879519095Z level=info msg="Config overridden from Environment variable" var="GF_SERVER_DOMAIN=fincore-uat.sbi"
-logger=settings t=2026-12-31T05:40:04.879521315Z level=info msg="Config overridden from Environment variable" var="GF_SERVER_ROOT_URL=https://fincoreuat.sbi//grafana/"
-logger=settings t=2026-12-31T05:40:04.879523395Z level=info msg="Config overridden from Environment variable" var="GF_SERVER_SERVE_FROM_SUB_PATH=true"
-logger=settings t=2026-12-31T05:40:04.87952574Z level=info msg="Config overridden from Environment variable" var="GF_ANALYTICS_REPORTING_ENABLED=false"
-logger=settings t=2026-12-31T05:40:04.879535866Z level=info msg="Config overridden from Environment variable" var="GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES=false"
-logger=settings t=2026-12-31T05:40:04.879538111Z level=info msg="Config overridden from Environment variable" var="GF_SECURITY_ADMIN_USER=admin"
-logger=settings t=2026-12-31T05:40:04.879540093Z level=info msg="Config overridden from Environment variable" var="GF_SECURITY_ADMIN_PASSWORD=*********"
-logger=settings t=2026-12-31T05:40:04.87954208Z level=info msg="Config overridden from Environment variable" var="GF_SECURITY_CONTENT_SECURITY_POLICY=false"
-logger=settings t=2026-12-31T05:40:04.879547209Z level=info msg="Config overridden from Environment variable" var="GF_PATHS_CONFIG=/etc/grafana/grafana.ini"
-logger=settings t=2026-12-31T05:40:04.879552563Z level=info msg="Config overridden from Environment variable" var="GF_PATHS_HOME=/usr/share/grafana"
-logger=settings t=2026-12-31T05:40:04.879554837Z level=info msg=Target target=[all]
-logger=settings t=2026-12-31T05:40:04.879557717Z level=info msg="Path Home" path=/usr/share/grafana
-logger=settings t=2026-12-31T05:40:04.879560006Z level=info msg="Path Data" path=/var/lib/grafana
-logger=settings t=2026-12-31T05:40:04.879565278Z level=info msg="Path Logs" path=/var/log/grafana
-logger=settings t=2026-12-31T05:40:04.879570553Z level=info msg="Path Plugins" path="[/var/lib/grafana/plugins /usr/share/grafana/data/plugins-bundled]"
-logger=settings t=2026-12-31T05:40:04.879574104Z level=info msg="Path Provisioning" path=/etc/grafana/provisioning
-logger=settings t=2026-12-31T05:40:04.879576135Z level=info msg="App mode production"
-logger=featuremgmt t=2026-12-31T05:40:04.880384471Z level=info msg=FeatureToggles alertRuleRestore=true alertingBulkActionsInUI=true alertingImportYAMLUI=true alertingListViewV2=true alertingMigrationUI=true alertingNavigationV2=true alertingNotificationsStepMode=true alertingQueryAndExpressionsStepMode=true alertingRulePermanentlyDelete=true alertingRuleRecoverDeleted=true alertingRuleVersionHistoryRestore=true alertingUIOptimizeReducer=true alertingUIUseBackendFilters=true alertingUIUseFullyCompatBackendFilters=true alertingUseNewSimplifiedRoutingHashAlgorithm=true annotationPermissionUpdate=true auditLoggingAppPlatform=true awsAsyncQueryCaching=true awsDatasourcesTempCredentials=true azureMonitorEnableUserAuth=true azureMonitorPrometheusExemplars=true azureResourcePickerUpdates=true cloudWatchCrossAccountQuerying=true cloudWatchNewLabelParsing=true cloudWatchRoundUpEndTime=true dashboardNewLayouts=true dashboardUnifiedDrilldownControls=true disableScriptedDashboards=true enableSCIM=true feedbackButton=true grafana.dashboardSettingsRedesign=true grafana.newPreferencesPage=true grafana.queryVarEditorRedesign=true grafana.scenesFlickeringFix=true grafana.unifiedDataSourcePicker=true grafana.viewPanelPane=true grafanaAssistantInProfilesDrilldown=true improvedExternalSessionHandling=true improvedExternalSessionHandlingSAML=true lokiLabelNamesQueryApi=true lokiQuerySplitting=true newClickhouseConfigPageDesign=true newSavedQueriesExperience=true onlyStoreActionSets=true preferences.rerouteLegacyAPIs=true profilesExemplars=true prometheusAzureOverrideAudience=true prometheusTypeMigration=true provisioning.gitConventions=true provisioning.readmes=true provisioning.userAttribution=true provisioningFolderMetadata=true pyroscopeUTF8LabelNames=true queryLibrary=true react19=true rememberUserOrgForSso=true renderAuthJWT=true restrictedPluginApis=true savedQueriesRBAC=true sqlExpressions=true useKubernetesShortURLsAPI=true useSessionStorageForRedirection=true
-logger=sqlstore t=2026-12-31T05:40:04.880448412Z level=info msg="Connecting to DB" dbtype=sqlite3
-logger=sqlstore t=2026-12-31T05:40:04.880455814Z level=info msg="Using SQLite driver" driver=modernc.org/sqlite
-logger=migrator t=2026-12-31T05:40:04.881148357Z level=info msg="Starting DB migrations"
-logger=migrator t=2026-12-31T05:40:04.886271041Z level=info msg="Executing migration" id="Add uid column to user"
-logger=migrator t=2026-12-31T05:40:04.886622805Z level=error msg="Executing migration failed" id="Add uid column to user" error="attempt to write a readonly database (1544)" duration=351.326µs
-logger=migrator t=2026-12-31T05:40:04.886644363Z level=error msg="Exec failed" error="attempt to write a readonly database (1544)" sql="alter table `user` ADD COLUMN `uid` TEXT NULL "
-Error: ✗ migration failed (id = Add uid column to user): attempt to write a readonly database (1544)
+[root@fcuatgateway ENV-Microservice]# k describe pod fc-ha-0
+Name:             fc-ha-0
+Namespace:        uat-cbops1
+Priority:         0
+Service Account:  default
+Node:             h06vksuat1cbopscls-node-pool-1-8qvhf-xttdr-s9z7m/10.244.7.181
+Start Time:       Tue, 29 Dec 2026 17:13:14 +0530
+Labels:           apps.kubernetes.io/pod-index=0
+                  controller-revision-hash=fc-ha-6958864b4c
+                  fincore-redis=ha-v1
+                  statefulset.kubernetes.io/pod-name=fc-ha-0
+                  topology.kubernetes.io/zone=domain-c45777
+Annotations:      <none>
+Status:           Running
+SeccompProfile:   RuntimeDefault
+IP:               192.168.2.42
+IPs:
+  IP:           192.168.2.42
+Controlled By:  StatefulSet/fc-ha
+Containers:
+  redis:
+    Container ID:  containerd://4f77ec50029e281b53b1266b659e67724b9fabfe4e58a4f6ca9c97e21ed3e0da
+    Image:         h06vksharbor.corp.ad.sbi/cbops/redis-server@sha256:39adcbb083b240642cd5738a75c4959c0393ef2a40fa545f2e1c7b55798eeda4
+    Image ID:      h06vksharbor.corp.ad.sbi/cbops/redis-server@sha256:39adcbb083b240642cd5738a75c4959c0393ef2a40fa545f2e1c7b55798eeda4
+    Port:          6379/TCP (redis)
+    Host Port:     0/TCP (redis)
+    Command:
+      /bin/sh
+      /scripts/start.sh
+      redis
+    State:          Running
+      Started:      Tue, 29 Dec 2026 17:13:25 +0530
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     750m
+      memory:  768Mi
+    Requests:
+      cpu:      200m
+      memory:   256Mi
+    Readiness:  exec [/bin/sh /scripts/probe.sh redis] delay=0s timeout=6s period=10s #success=1 #failure=2
+    Environment Variables from:
+      fc-ha-settings  ConfigMap  Optional: false
+    Environment:
+      PASS:           <set to the key 'password' in secret 'fc-ha-auth'>  Optional: false
+      APP:            <set to the key 'password' in secret 'fc-ha-app'>   Optional: false
+      POD_NAMESPACE:  uat-cbops1 (v1:metadata.namespace)
+    Mounts:
+      /data from data (rw)
+      /scripts from scripts (ro)
+  sentinel:
+    Container ID:  containerd://b92a605e3cedd6aa19378a2bd01107d473855a6545b453200a2cabc96259ca5a
+    Image:         h06vksharbor.corp.ad.sbi/cbops/redis-server@sha256:39adcbb083b240642cd5738a75c4959c0393ef2a40fa545f2e1c7b55798eeda4
+    Image ID:      h06vksharbor.corp.ad.sbi/cbops/redis-server@sha256:39adcbb083b240642cd5738a75c4959c0393ef2a40fa545f2e1c7b55798eeda4
+    Port:          26379/TCP (sentinel)
+    Host Port:     0/TCP (sentinel)
+    Command:
+      /bin/sh
+      /scripts/start.sh
+      sentinel
+    State:          Running
+      Started:      Tue, 29 Dec 2026 17:13:25 +0530
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     100m
+      memory:  128Mi
+    Requests:
+      cpu:      50m
+      memory:   64Mi
+    Readiness:  exec [/bin/sh /scripts/probe.sh sentinel] delay=0s timeout=6s period=10s #success=1 #failure=2
+    Environment Variables from:
+      fc-ha-settings  ConfigMap  Optional: false
+    Environment:
+      PASS:           <set to the key 'password' in secret 'fc-ha-auth'>  Optional: false
+      APP:            <set to the key 'password' in secret 'fc-ha-app'>   Optional: false
+      POD_NAMESPACE:  uat-cbops1 (v1:metadata.namespace)
+    Mounts:
+      /data from data (rw)
+      /scripts from scripts (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True
+  Initialized                 True
+  Ready                       True
+  ContainersReady             True
+  PodScheduled                True
+Volumes:
+  data:
+    Type:       PersistentVolumeClaim (a reference to a PersistentVolumeClaim in the same namespace)
+    ClaimName:  data-fc-ha-0
+    ReadOnly:   false
+  scripts:
+    Type:        ConfigMap (a volume populated by a ConfigMap)
+    Name:        fc-ha
+    Optional:    false
+QoS Class:       Burstable
+Node-Selectors:  <none>
+Tolerations:     node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                 node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:          <none>
+[root@fcuatgateway ENV-Microservice]# k describe pod fc-ha-1
+Name:             fc-ha-1
+Namespace:        uat-cbops1
+Priority:         0
+Service Account:  default
+Node:             h06vksuat1cbopscls-node-pool-1-8qvhf-xttdr-7qtph/10.244.7.186
+Start Time:       Tue, 29 Dec 2026 17:13:13 +0530
+Labels:           apps.kubernetes.io/pod-index=1
+                  controller-revision-hash=fc-ha-6958864b4c
+                  fincore-redis=ha-v1
+                  statefulset.kubernetes.io/pod-name=fc-ha-1
+                  topology.kubernetes.io/zone=domain-c45777
+Annotations:      <none>
+Status:           Running
+SeccompProfile:   RuntimeDefault
+IP:               192.168.3.39
+IPs:
+  IP:           192.168.3.39
+Controlled By:  StatefulSet/fc-ha
+Containers:
+  redis:
+    Container ID:  containerd://380b89a1c9b80385189be2d15f5e75bb4656002dd6e18a0c695ef5b1af8b112f
+    Image:         h06vksharbor.corp.ad.sbi/cbops/redis-server@sha256:39adcbb083b240642cd5738a75c4959c0393ef2a40fa545f2e1c7b55798eeda4
+    Image ID:      h06vksharbor.corp.ad.sbi/cbops/redis-server@sha256:39adcbb083b240642cd5738a75c4959c0393ef2a40fa545f2e1c7b55798eeda4
+    Port:          6379/TCP (redis)
+    Host Port:     0/TCP (redis)
+    Command:
+      /bin/sh
+      /scripts/start.sh
+      redis
+    State:          Running
+      Started:      Tue, 29 Dec 2026 17:13:23 +0530
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     750m
+      memory:  768Mi
+    Requests:
+      cpu:      200m
+      memory:   256Mi
+    Readiness:  exec [/bin/sh /scripts/probe.sh redis] delay=0s timeout=6s period=10s #success=1 #failure=2
+    Environment Variables from:
+      fc-ha-settings  ConfigMap  Optional: false
+    Environment:
+      PASS:           <set to the key 'password' in secret 'fc-ha-auth'>  Optional: false
+      APP:            <set to the key 'password' in secret 'fc-ha-app'>   Optional: false
+      POD_NAMESPACE:  uat-cbops1 (v1:metadata.namespace)
+    Mounts:
+      /data from data (rw)
+      /scripts from scripts (ro)
+  sentinel:
+    Container ID:  containerd://bb6e305137f069e4622b4e03303370b8b4ef96765a7f34b867f58be61efa862f
+    Image:         h06vksharbor.corp.ad.sbi/cbops/redis-server@sha256:39adcbb083b240642cd5738a75c4959c0393ef2a40fa545f2e1c7b55798eeda4
+    Image ID:      h06vksharbor.corp.ad.sbi/cbops/redis-server@sha256:39adcbb083b240642cd5738a75c4959c0393ef2a40fa545f2e1c7b55798eeda4
+    Port:          26379/TCP (sentinel)
+    Host Port:     0/TCP (sentinel)
+    Command:
+      /bin/sh
+      /scripts/start.sh
+      sentinel
+    State:          Running
+      Started:      Tue, 29 Dec 2026 17:13:24 +0530
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     100m
+      memory:  128Mi
+    Requests:
+      cpu:      50m
+      memory:   64Mi
+    Readiness:  exec [/bin/sh /scripts/probe.sh sentinel] delay=0s timeout=6s period=10s #success=1 #failure=2
+    Environment Variables from:
+      fc-ha-settings  ConfigMap  Optional: false
+    Environment:
+      PASS:           <set to the key 'password' in secret 'fc-ha-auth'>  Optional: false
+      APP:            <set to the key 'password' in secret 'fc-ha-app'>   Optional: false
+      POD_NAMESPACE:  uat-cbops1 (v1:metadata.namespace)
+    Mounts:
+      /data from data (rw)
+      /scripts from scripts (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True
+  Initialized                 True
+  Ready                       True
+  ContainersReady             True
+  PodScheduled                True
+Volumes:
+  data:
+    Type:       PersistentVolumeClaim (a reference to a PersistentVolumeClaim in the same namespace)
+    ClaimName:  data-fc-ha-1
+    ReadOnly:   false
+  scripts:
+    Type:        ConfigMap (a volume populated by a ConfigMap)
+    Name:        fc-ha
+    Optional:    false
+QoS Class:       Burstable
+Node-Selectors:  <none>
+Tolerations:     node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                 node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:          <none>
+[root@fcuatgateway ENV-Microservice]# k describe pod fc-ha-2
+Name:             fc-ha-2
+Namespace:        uat-cbops1
+Priority:         0
+Service Account:  default
+Node:             h06vksuat1cbopscls-node-pool-1-8qvhf-xttdr-645c9/10.244.7.185
+Start Time:       Tue, 29 Dec 2026 17:13:14 +0530
+Labels:           apps.kubernetes.io/pod-index=2
+                  controller-revision-hash=fc-ha-6958864b4c
+                  fincore-redis=ha-v1
+                  statefulset.kubernetes.io/pod-name=fc-ha-2
+                  topology.kubernetes.io/zone=domain-c45777
+Annotations:      <none>
+Status:           Running
+SeccompProfile:   RuntimeDefault
+IP:               192.168.1.20
+IPs:
+  IP:           192.168.1.20
+Controlled By:  StatefulSet/fc-ha
+Containers:
+  redis:
+    Container ID:  containerd://e00545c4f18bc12d8328f2f2fbb5514d3acce99a12dc1c9665b456f94fb5cdf7
+    Image:         h06vksharbor.corp.ad.sbi/cbops/redis-server@sha256:39adcbb083b240642cd5738a75c4959c0393ef2a40fa545f2e1c7b55798eeda4
+    Image ID:      h06vksharbor.corp.ad.sbi/cbops/redis-server@sha256:39adcbb083b240642cd5738a75c4959c0393ef2a40fa545f2e1c7b55798eeda4
+    Port:          6379/TCP (redis)
+    Host Port:     0/TCP (redis)
+    Command:
+      /bin/sh
+      /scripts/start.sh
+      redis
+    State:          Running
+      Started:      Tue, 29 Dec 2026 17:13:21 +0530
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     750m
+      memory:  768Mi
+    Requests:
+      cpu:      200m
+      memory:   256Mi
+    Readiness:  exec [/bin/sh /scripts/probe.sh redis] delay=0s timeout=6s period=10s #success=1 #failure=2
+    Environment Variables from:
+      fc-ha-settings  ConfigMap  Optional: false
+    Environment:
+      PASS:           <set to the key 'password' in secret 'fc-ha-auth'>  Optional: false
+      APP:            <set to the key 'password' in secret 'fc-ha-app'>   Optional: false
+      POD_NAMESPACE:  uat-cbops1 (v1:metadata.namespace)
+    Mounts:
+      /data from data (rw)
+      /scripts from scripts (ro)
+  sentinel:
+    Container ID:  containerd://e09ace47ea1a11fa266e9338cef747b626189e4e43a80fabb9cc787c44f0f5af
+    Image:         h06vksharbor.corp.ad.sbi/cbops/redis-server@sha256:39adcbb083b240642cd5738a75c4959c0393ef2a40fa545f2e1c7b55798eeda4
+    Image ID:      h06vksharbor.corp.ad.sbi/cbops/redis-server@sha256:39adcbb083b240642cd5738a75c4959c0393ef2a40fa545f2e1c7b55798eeda4
+    Port:          26379/TCP (sentinel)
+    Host Port:     0/TCP (sentinel)
+    Command:
+      /bin/sh
+      /scripts/start.sh
+      sentinel
+    State:          Running
+      Started:      Tue, 29 Dec 2026 17:13:21 +0530
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     100m
+      memory:  128Mi
+    Requests:
+      cpu:      50m
+      memory:   64Mi
+    Readiness:  exec [/bin/sh /scripts/probe.sh sentinel] delay=0s timeout=6s period=10s #success=1 #failure=2
+    Environment Variables from:
+      fc-ha-settings  ConfigMap  Optional: false
+    Environment:
+      PASS:           <set to the key 'password' in secret 'fc-ha-auth'>  Optional: false
+      APP:            <set to the key 'password' in secret 'fc-ha-app'>   Optional: false
+      POD_NAMESPACE:  uat-cbops1 (v1:metadata.namespace)
+    Mounts:
+      /data from data (rw)
+      /scripts from scripts (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True
+  Initialized                 True
+  Ready                       True
+  ContainersReady             True
+  PodScheduled                True
+Volumes:
+  data:
+    Type:       PersistentVolumeClaim (a reference to a PersistentVolumeClaim in the same namespace)
+    ClaimName:  data-fc-ha-2
+    ReadOnly:   false
+  scripts:
+    Type:        ConfigMap (a volume populated by a ConfigMap)
+    Name:        fc-ha
+    Optional:    false
+QoS Class:       Burstable
+Node-Selectors:  <none>
+Tolerations:     node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                 node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:          <none>
+
+
+
+
+i wanted to know which is master and worker pod from the above redis -configuration
