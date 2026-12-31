@@ -1,6 +1,8 @@
-[root@fcuatgateway ~]# k exec -n uat-cbops1 grafana-maintenance -- /usr/bin/sh -c "lsattr -d /var/lib/grafana /var/lib/grafana/grafana.db"
---------------e------- /var/lib/grafana
---------------e------- /var/lib/grafana/grafana.db
-[root@fcuatgateway ~]# k exec -n uat-cbops1 grafana-maintenance -- /usr/bin/sh -c "df -Th /var/lib/grafana"
-Filesystem     Type  Size  Used Avail Use% Mounted on
-/dev/sde       ext4  4.9G  1.2M  4.6G   1% /var/lib/grafana
+[root@fcuatgateway ~]# which skopeo
+/usr/bin/which: no skopeo in (/root/.local/bin:/root/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin)
+[root@fcuatgateway ~]# which crane
+/usr/bin/which: no crane in (/root/.local/bin:/root/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin)
+[root@fcuatgateway ~]# which nerdctl
+/usr/bin/which: no nerdctl in (/root/.local/bin:/root/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin)
+[root@fcuatgateway ~]# which podman
+/usr/bin/podman
