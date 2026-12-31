@@ -1,1 +1,1 @@
-k exec -n kube-system coredns-65c7c5fcb4-bn9wk -- sh -c 'cat /etc/resolv.conf'
+k get pod coredns-65c7c5fcb4-bn9wk -n kube-system -o jsonpath='DNS Policy: {.spec.dnsPolicy}{"\n"}Host Network: {.spec.hostNetwork}{"\n"}Node: {.spec.nodeName}{"\n"}'
