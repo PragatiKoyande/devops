@@ -1,10 +1,1 @@
-[root@fcuatgateway UAT-Grafana]# k exec -n uat-cbops1 grafana-dns-test -- getent ahostsv4 grafana.com
-command terminated with exit code 2
-[root@fcuatgateway UAT-Grafana]# k exec -n uat-cbops1 grafana-dns-test -- getent ahostsv4 kubernetes.default.svc.cluster.local
-10.96.0.1       STREAM kubernetes.default.svc.cluster.local
-10.96.0.1       DGRAM
-10.96.0.1       RAW
-[root@fcuatgateway UAT-Grafana]# k exec -n uat-cbops1 grafana-dns-test -- getent ahostsv4 google.com
-command terminated with exit code 2
-[root@fcuatgateway UAT-Grafana]#
-
+k exec -n uat-cbops1 grafana-dns-test -- python -c 'import socket,struct; s=socket.socket(socket.AF_INET,socket.SOCK_DGRAM); s.settimeout(4); q=struct.pack("!HHHHHH",1234,256,1,0,0,0)+b"\x07grafana\x03com\x00"+struct.pack("!HH",1,1); s.sendto(q,("10.96.0.10",53)); r,_=s.recvfrom(2048); print("DNS response code:",r[3]&15,"(0=NOERROR, 2=SERVFAIL, 3=NXDOMAIN)"); print("Response flags:",hex(struct.unpack("!H",r[2:4])[0]))'
