@@ -1,4 +1,5 @@
-[root@fcuatgateway ~]# docker image inspect h06vksharbor.corp.ad.sbi/cbops/grafana/grafana:13.2.3 --format '{{.Config.User}}'
-bash: docker: command not found...
-[root@fcuatgateway ~]# crictl images | grep grafana
-bash: crictl: command not found...
+[root@fcuatgateway ~]# k get pods -l app=grafana -o wide
+No resources found in uat-cbops1 namespace.
+[root@fcuatgateway ~]# k get rs -l app=grafana
+NAME                 DESIRED   CURRENT   READY   AGE
+grafana-59c4cc88df   0         0         0       101m
